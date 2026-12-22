@@ -53,3 +53,20 @@
     }
   });
 })();
+
+/* Scroll-reveal animations (content stays visible if this never runs). */
+(() => {
+  "use strict";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(
+    "main .section, main .card, main details.faq, main .package, main .cta-band");
+  if (reduced || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  /* Safety: reveal everything after 4s no matter what. */
+  setTimeout(() => targets.forEach(el => el.classList.add("in")), 4000);
+})();
