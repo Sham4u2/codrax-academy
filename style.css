@@ -395,3 +395,136 @@ html[data-theme="light"] a{text-underline-offset:3px}
 html[data-theme="dark"] .cx-save{color:#fca5a5}
 .cx-regular{text-decoration:line-through;text-decoration-color:#ef4444;text-decoration-thickness:2px;opacity:.75}
 @media (prefers-reduced-motion:reduce){.save-badge::after{animation:none}}
+
+/* ===== Alignment + light-mode pass (22 Dec 2026, owner screenshots) =====
+   Fixes: cramped fee blocks, invisible package eyebrow/CTA text,
+   "To be announced" colliding with the View course button, washed-out
+   light theme. Layout rules are theme-neutral; colour rules are scoped
+   to light so dark mode does not regress. */
+
+/* --- course cards: equal height, footer pinned to the bottom --- */
+.course-card{display:flex;flex-direction:column;height:100%}
+.course-card>img{flex:none}
+.card-body{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.card-body .meta{margin-bottom:0}
+.card-top{align-items:flex-start}
+.card-top .eyebrow{margin-bottom:0}
+/* fee footer stacks: price block full width, button below it — the two
+   can never overlap or squeeze each other at any card width */
+.price-row{margin-top:auto;flex-direction:column;align-items:stretch;gap:.95rem}
+.price-row>.btn{align-self:stretch;text-align:center;white-space:nowrap}
+.price-block{width:100%;min-width:0;gap:.45rem}
+.price-line{gap:.55rem .7rem}
+.price{line-height:1.1}
+.price-note{display:block;line-height:1.45}
+.launch-pill{align-self:flex-start;line-height:1.35}
+.save-badge{align-self:flex-start;line-height:1.35}
+/* "To be announced" is a phrase, not a number: smaller, own line */
+.price-row .price{display:block}
+.course-card .price{font-size:1.6rem;overflow-wrap:break-word}
+
+/* --- enrol card (course pages): same stacked rhythm --- */
+.enrol-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+.enrol-card .launch-pill{margin-bottom:.15rem}
+.enrol-card .price-line{margin:.1rem 0}
+.enrol-card .big-price{margin:0}
+.enrol-card .price-note{margin:.15rem 0 .4rem}
+.enrol-card .facts{align-self:stretch;width:100%}
+.enrol-card .btn{align-self:stretch}
+
+/* --- package panel: eyebrow + CTA contrast in BOTH themes --- */
+.package .eyebrow.light-eyebrow,
+html[data-theme="light"] .package .eyebrow.light-eyebrow,
+html[data-theme="dark"] .package .eyebrow.light-eyebrow{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+  color:#ffffff;border-radius:999px;padding:.32rem .85rem}
+.package-price{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.package-price .launch-pill{margin-bottom:.1rem}
+.package-price .price-line{align-items:baseline}
+.package-price .save-badge{margin:.1rem 0 .3rem}
+.package-price p{margin:.2rem 0}
+.package-price .small{color:#ede9fe}
+.package-price .small a{color:#ffffff;text-decoration:underline}
+/* .package-price a{color:#fff} used to override .btn-light's dark text,
+   making the white CTA button's label invisible */
+.package .btn-light,.cta-band .btn-light{background:#ffffff;color:#4c1d95;
+  border-color:#ffffff;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.package .btn-light:hover,.cta-band .btn-light:hover{background:#ede9fe;color:#3b1478}
+.package-price .btn-light{align-self:stretch;text-align:center;margin-top:.5rem}
+.cta-band p{color:#ede9fe;max-width:38rem;margin-inline:auto}
+
+/* --- chatbot course card: fee rows never cramp --- */
+.cx-card dl{grid-template-columns:minmax(86px,auto) 1fr}
+.cx-card dd{min-width:0;overflow-wrap:break-word}
+@media (max-width:380px){
+  .cx-card dl{grid-template-columns:1fr;gap:.1rem}
+  .cx-card dd{text-align:left;margin-bottom:.35rem}
+}
+
+/* --- light theme: crisp, saturated, defined (dark untouched) --- */
+html[data-theme="light"]{
+  --bg:#f6f2ff;--surface:#ffffff;--surface-2:#efe9ff;
+  --text:#1b1533;--muted:#4a4266;--border:#d5c6f7;
+  --accent-text:#5b21b6;--violet-soft:#e9e1ff;
+  --shadow:0 12px 32px rgba(76,29,149,.14)}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(1000px 520px at 112% -120px, rgba(124,58,237,.26), transparent 62%),
+    radial-gradient(820px 460px at -160px 30%, rgba(20,184,166,.18), transparent 62%),
+    linear-gradient(180deg,#f8f5ff 0%,#efe8ff 52%,#f8f5ff 100%);
+  background-attachment:fixed;color:#1b1533}
+html[data-theme="light"] h1,html[data-theme="light"] h2,
+html[data-theme="light"] h3{color:#1b1533}
+html[data-theme="light"] .lead,html[data-theme="light"] .lead-sm,
+html[data-theme="light"] .muted,html[data-theme="light"] .meta,
+html[data-theme="light"] .small,html[data-theme="light"] .ticks li,
+html[data-theme="light"] .hero-points{color:#4a4266}
+html[data-theme="light"] .site-header{
+  background:rgba(255,255,255,.94);border-bottom:1px solid #cdbcf5;
+  box-shadow:0 8px 28px rgba(76,29,149,.12)}
+html[data-theme="light"] .hero,html[data-theme="light"] .page-hero{
+  background:linear-gradient(130deg,#ddd0ff 0%,#f3edff 46%,#d3f3e8 100%);
+  background-size:220% 220%;border-bottom:1px solid #cdbcf5}
+html[data-theme="light"] .eyebrow{
+  background:#e9e1ff;border:1px solid #b79df2;color:#5b21b6}
+html[data-theme="light"] main .section:nth-of-type(even){
+  background:linear-gradient(135deg,rgba(109,40,217,.10),rgba(20,184,166,.08));
+  border:1px solid #d5c6f7;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="light"] .card{
+  background:linear-gradient(180deg,#ffffff,#fbf9ff);
+  border:1px solid #c9b8f7;box-shadow:0 16px 36px rgba(76,29,149,.15)}
+html[data-theme="light"] .card:hover{
+  border-color:#8b5cf6;box-shadow:0 24px 48px rgba(76,29,149,.24)}
+html[data-theme="light"] .price-row{border-top:1.5px solid #e2d7fb}
+html[data-theme="light"] .price{color:#5b21b6}
+html[data-theme="light"] .regular-price{color:#6b6288}
+html[data-theme="light"] .price-note{color:#554e6e}
+html[data-theme="light"] .btn-ghost{
+  background:#ffffff;color:#5b21b6;border-color:#7c3aed;
+  box-shadow:0 6px 18px rgba(76,29,149,.12)}
+html[data-theme="light"] .btn-ghost:hover{background:#6d28d9;color:#ffffff}
+html[data-theme="light"] .note{background:#efe9ff;border-color:#b79df2;color:#453a63}
+html[data-theme="light"] details.faq{background:#ffffff}
+html[data-theme="light"] footer{
+  background:linear-gradient(180deg,#e9e1ff,#dccffb);
+  border-top:2px solid #b79df2}
+html[data-theme="light"] .footer-grid a,html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] footer p{color:#3f3560}
+html[data-theme="light"] .package{
+  background:linear-gradient(140deg,#3b1478,#6d28d9 70%,#7c3aed);
+  box-shadow:0 28px 60px rgba(59,20,120,.35)}
+html[data-theme="light"] .cta-band{
+  background:linear-gradient(140deg,#3b1478,#6d28d9);
+  box-shadow:0 24px 52px rgba(59,20,120,.32)}
+
+/* light heading/muted overrides must never darken text on violet panels */
+html[data-theme="light"] .package h2,html[data-theme="light"] .cta-band h2,
+html[data-theme="light"] .package h3,html[data-theme="light"] .cta-band h3{color:#ffffff}
+html[data-theme="light"] .package .light-ticks li,
+html[data-theme="light"] .package p,html[data-theme="light"] .cta-band p{color:#f1ebff}
+html[data-theme="light"] .package .small{color:#ede9fe}
+/* hero orb: accent, not a floodlight, in light mode */
+html[data-theme="light"] .hero::before,html[data-theme="light"] .page-hero::before{
+  width:260px;height:260px;right:-70px;top:-110px;opacity:.55}
+html[data-theme="light"] .hero::after{opacity:.6}
+.package-price .regular-price-light{color:#e9e1ff;font-weight:700}
