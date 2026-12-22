@@ -97,7 +97,7 @@
     ],
     "sessions": "~30 live sessions",
     "status": "open",
-    "instructor": "Shaik Umar Farooq"
+    "instructor": "Shaik Umar Farooq (Founder)"
   },
   {
     "id": "dsa",
@@ -173,7 +173,7 @@
     ],
     "sessions": "~24 live sessions",
     "status": "open",
-    "instructor": "Shaik Umar Farooq"
+    "instructor": "Shaik Umar Farooq (Founder)"
   },
   {
     "id": "html-css",
@@ -212,7 +212,7 @@
     ],
     "sessions": "12 live sessions",
     "status": "open",
-    "instructor": "Shaik Umar Farooq"
+    "instructor": "Shaik Umar Farooq (Founder)"
   },
   {
     "id": "git",
@@ -251,7 +251,7 @@
     ],
     "sessions": "6 live sessions",
     "status": "open",
-    "instructor": "Shaik Umar Farooq"
+    "instructor": "Shaik Umar Farooq (Founder)"
   },
   {
     "id": "lld",
@@ -437,7 +437,7 @@
     "duration": "About 2 months",
     "sessions": "~24 live sessions",
     "status": "soon",
-    "instructor": "Shaik Shamiulla (founder)",
+    "instructor": "Shaik Shamiulla (Co-founder)",
     "mentorSessions": 0,
     "href": "course-python-data.html",
     "level": "Beginners welcome",

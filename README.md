@@ -4,6 +4,8 @@ Static site for Codrax Academy (codraxacademy.com) — online programming and
 software-engineering courses in India. No build step: open `index.html` with
 Live Server or any static host (GitHub Pages compatible).
 
+Leadership: Shaik Umar Farooq — Founder; Shaik Shamiulla — Co-founder.
+
 ## Courses and launch fees (inclusive of taxes)
 
 - Java Backend Development (Java + SQL + Spring Boot + Git & GitHub): ₹16,749 — about 2.5 months

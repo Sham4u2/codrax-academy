@@ -243,7 +243,7 @@
           card: courseCard(ctx),
           actions: [{ label: "Meet the faculty", href: "faculty.html" }, demoAction(ctx)],
           chips: courseChips(ctx) };
-      else return { text: "Java Backend, DSA, Git & GitHub and HTML & CSS are taught by Shaik Umar Farooq (MCA, 2025). Python & Data Foundations will be taught by our founder, Shaik Shamiulla. Coming-soon courses start only after their faculty is confirmed — we never sell a course without a named teacher.",
+      else return { text: "Java Backend, DSA, Git & GitHub and HTML & CSS are taught by our founder, Shaik Umar Farooq (MCA, 2025). Python & Data Foundations will be taught by our co-founder, Shaik Shamiulla. Coming-soon courses start only after their faculty is confirmed — we never sell a course without a named teacher.",
         actions: [{ label: "Meet the faculty", href: "faculty.html" }],
         chips: ["Java course", "Python course", "Courses & fees", "Free demo"] };
 
