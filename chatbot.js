@@ -160,7 +160,8 @@
   function detectExperience(q) {
     if (has(q, "complete beginner", "no coding", "never coded", "never code", "zero coding", "no programming",
         "dont know coding", "do not know coding", "no experience", "new to coding", "non cs", "non it",
-        "no technical background", "starting from zero", "from scratch"))
+        "no technical background", "starting from zero", "from scratch", "no coding background",
+        "non cs background", "no background in coding", "never programmed"))
       return "beginner";
     if (has(q, "know basics", "basic programming", "some coding", "little coding", "know c", "learned c",
         "know python", "know java", "basics of coding", "coding basics"))
@@ -174,14 +175,56 @@
     return null;
   }
   function detectBackground(q) {
-    if (has(q, "final year")) return "final-year student";
+    const branch = has(q, "ece", "electronics", "eee", "electrical") ? "ECE"
+      : has(q, "mechanical", "mech") ? "mechanical"
+      : has(q, "civil") ? "civil"
+      : has(q, "non cs", "non it", "non computer", "commerce", "arts background", "bsc", "bcom") ? "non-CS"
+      : null;
+    const year = has(q, "final year", "4th year", "fourth year") ? "final-year"
+      : has(q, "3rd year", "third year") ? "3rd-year"
+      : has(q, "2nd year", "second year") ? "2nd-year"
+      : has(q, "1st year", "first year") ? "1st-year" : null;
+    if (branch && has(q, "fresher")) return branch + " fresher";
+    if (branch && year) return year + " " + branch + " student";
+    if (branch) return branch + (branch === "non-CS" ? " learner" : " student");
+    if (year) return year + " student";
     if (has(q, "fresher")) return "fresher";
-    if (has(q, "ece", "electronics")) return "ECE student";
-    if (has(q, "non cs", "non it", "mechanical", "civil", "commerce", "arts background")) return "non-CS learner";
     if (has(q, "working professional", "working", "job holder", "career switch", "switch career", "gap year")) return "working professional";
-    if (has(q, "student", "college", "school")) return "student";
+    if (has(q, "student", "college", "school", "graduate", "degree")) return "student";
     if (has(q, "beginner", "beginners")) return "beginner";
     return null;
+  }
+  const isBackgroundStatement = q =>
+    !!detectBackground(q) &&
+    (has(q, "i am", "i m", "im", "my background", "background", "branch", "from", "student", "fresher",
+        "final year", "3rd year", "third year", "2nd year", "second year", "1st year", "first year",
+        "ece", "eee", "mechanical", "civil", "non cs", "non it", "working professional", "career switch") ||
+     q.split(" ").length <= 4);
+  function backgroundAnswer(q) {
+    const bg = detectBackground(q);
+    if (!bg) return null;
+    // remember and combine with what we already know (e.g. fresher + ECE)
+    if (state.background && state.background !== bg &&
+        !bg.includes(state.background) && !state.background.includes(bg))
+      state.background = bg + " (" + state.background + ")";
+    else state.background = bg;
+    const exp = detectExperience(q);
+    if (exp) state.experience = exp;
+    const goal = detectGoal(q);
+    if (goal) return recommend(goal, exp);
+    state.stage = "goal";
+    const branchy = /ECE|mechanical|civil|non-CS/.test(bg);
+    const java = byId("java");
+    return {
+      text: branchy
+        ? `That helps — many ${bg}s move into software, and you do not need a CS degree to start. A concrete path: Java Backend Development if your goal is a software job (Java, SQL, Spring Boot and Git & GitHub included, beginners welcome), HTML & CSS first if you have zero coding confidence, or Python & Data Foundations if data interests you (coming soon — waitlist). What is your main goal?`
+        : `That helps. As a ${bg}, the right first course depends on your goal — backend job, data career, web basics or interview prep. What is your main goal?`,
+      card: branchy && java ? courseCard(java) : undefined,
+      actions: branchy && java
+        ? [{ label: "View Java Backend", href: java.href }, demoAction(java)]
+        : undefined,
+      chips: GOAL_CHIPS
+    };
   }
   const isRecommendIntent = q =>
     has(q, "recommend", "recommends", "recommendation", "suggest", "suggestion",
@@ -235,6 +278,14 @@
     return courseAnswer(c, `${bg}my recommendation is ${c.name} (${c.duration.toLowerCase()}, enquiries open): Java, SQL, Spring Boot and Git & GitHub, ending in a backend project. ${exp === "experienced" ? "With coding experience already, you can move fast through the foundations and focus on the backend project." : "With basics already, you will build on them quickly."} Add DSA after it for interview rounds.`);
   }
   function handleRecommendation(q) {
+    // clarifying-chip answers win over background detection
+    if (state.stage === "experience" && detectExperience(q))
+      return recommend(state.goal || "backend", detectExperience(q));
+    if (state.stage === "goal" && (detectGoal(q) || has(q, "not sure", "confused")))
+      { /* fall through to goal handling below */ }
+    else if (isBackgroundStatement(q) && !has(q, "fee", "fees", "price", "refund", "certificate", "demo", "duration"))
+      return backgroundAnswer(q);
+    // background/identity statements never dead-end ("i am a ece student")
     // answers to our own clarifying chips
     if (state.stage === "goal") {
       if (has(q, "not sure", "confused", "no idea", "anything"))
