@@ -1,4 +1,5 @@
 /* Codrax Academy catalogue data. Prices in INR, launch fees inclusive of taxes.
+   regularPrice is the regular fee that applies after the launch offer ends.
    Courses with status "soon" are not open for enrolment and take no payment. */
 (() => { "use strict";
   const courses = [
@@ -7,6 +8,7 @@
     "name": "Java Backend Development",
     "eyebrow": "JAVA + DATABASES + BACKEND DEVELOPMENT",
     "price": 16749,
+    "regularPrice": 25000,
     "duration": "About 2.5 months",
     "durationDetail": "Java: 1 month · SQL: 15 days · Spring Boot: 1 month",
     "mentorSessions": 1,
@@ -104,6 +106,7 @@
     "name": "Data Structures & Algorithms",
     "eyebrow": "PROBLEM SOLVING · DSA 1–4",
     "price": 7999,
+    "regularPrice": 11999,
     "duration": "2 months",
     "mentorSessions": 0,
     "href": "course-dsa.html",
@@ -180,6 +183,7 @@
     "name": "HTML & CSS",
     "eyebrow": "WEB PAGE FOUNDATIONS",
     "price": 2999,
+    "regularPrice": 5999,
     "duration": "1 month",
     "mentorSessions": 0,
     "href": "course-html-css.html",
@@ -219,6 +223,7 @@
     "name": "Git & GitHub",
     "eyebrow": "VERSION CONTROL · PROJECT COLLABORATION",
     "price": 1999,
+    "regularPrice": 3999,
     "duration": "2 weeks",
     "mentorSessions": 0,
     "href": "course-git.html",
@@ -258,6 +263,7 @@
     "name": "Low-Level Design",
     "eyebrow": "OBJECT DESIGN · UML · INTERVIEW PRACTICE",
     "price": 5499,
+    "regularPrice": 8999,
     "duration": "2 months",
     "mentorSessions": 0,
     "href": "course-lld.html",
@@ -318,6 +324,7 @@
     "name": "High-Level Design",
     "eyebrow": "SYSTEM DESIGN · DISTRIBUTED SYSTEMS",
     "price": 9999,
+    "regularPrice": 15000,
     "duration": "2 months",
     "mentorSessions": 0,
     "href": "course-hld.html",
@@ -379,6 +386,7 @@
     "name": "AI & Agents: From Talking to AI to Building One",
     "eyebrow": "GENERATIVE AI · AUTOMATION · AGENTS",
     "price": 3999,
+    "regularPrice": 7999,
     "duration": "21 days",
     "mentorSessions": 0,
     "href": "course-ai-agents.html",
@@ -456,10 +464,12 @@
   const packageCourses = packageCourseIds.map(id => courses.find(c => c.id === id));
   const packagePrice = 21999;
   const separateTotal = packageCourses.reduce((s,c) => s + c.price, 0);
+  const regularTotal = packageCourses.reduce((s,c) => s + c.regularPrice, 0);
   const completePackage = { id:"package", name:"Complete Developer Package", price:packagePrice,
     mentorSessions:3, totalMentorCredits:3, courseCount:packageCourses.length,
     includedCourseIds:packageCourseIds, includedCourses:packageCourses.map(c=>c.name),
     individualOfferTotal:separateTotal, savings:separateTotal-packagePrice,
+    regularPrice:regularTotal, savingsVsRegular:regularTotal-packagePrice,
     duration:"About 6–7 months (HTML & CSS → Java Backend → DSA → Low-Level Design)",
     description:"Includes Java Backend Development, DSA, Low-Level Design, and HTML & CSS. Git & GitHub is taught within the backend batch.",
     href:"courses.html#package" };

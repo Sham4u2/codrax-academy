@@ -12,6 +12,11 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const money = n => n == null ? "Fee to be announced"
     : "₹" + Number(n).toLocaleString("en-IN");
+  const discount = c => (c && c.price != null && c.regularPrice)
+    ? { save: c.regularPrice - c.price, pct: Math.round((c.regularPrice - c.price) / c.regularPrice * 100) } : null;
+  const feeText = c => { const d = discount(c);
+    return c.price == null ? "to be announced"
+      : money(c.price) + (d ? ` (regular fee ${money(c.regularPrice)} — you save ${money(d.save)}, ${d.pct}% off in the launch offer)` : ""); };
   const wa = msg => "https://wa.me/917075405512?text=" + encodeURIComponent(msg);
   const byId = id => courses.find(c => c.id === id) || null;
 
@@ -101,6 +106,8 @@
       badgeSoon: c.status === "soon",
       rows: [
         ["Launch fee", c.price == null ? "To be announced" : money(c.price) + " (incl. taxes)"],
+        ...(discount(c) ? [["Regular fee", money(c.regularPrice) + " — applies after launch offer ends"],
+          ["You save", `${money(discount(c).save)} · ${discount(c).pct}% OFF`]] : []),
         ["Duration", `${c.duration} · ${c.sessions}`],
         ["Instructor", c.instructor],
         ["Level", c.level]
@@ -127,11 +134,11 @@
   }
   function feesAnswer() {
     const lines = courses.map(c =>
-      `• ${c.name} — ${c.price == null ? "fee to be announced" : money(c.price)}` +
+      `• ${c.name} — ${c.price == null ? "fee to be announced" : money(c.price) + (discount(c) ? ` (regular ${money(c.regularPrice)}, ${discount(c).pct}% off)` : "")}` +
       (c.status === "soon" ? " (coming soon)" : "")).join("\n");
     return {
-      text: "Launch fees, inclusive of taxes:\n" + lines +
-        (pkg ? `\n• ${pkg.name} — ${money(pkg.price)} (saves ${money(pkg.savings)})` : "") +
+      text: "Launch offer fees, inclusive of taxes (regular fee applies after the launch offer ends):\n" + lines +
+        (pkg ? `\n• ${pkg.name} — ${money(pkg.price)} (regular total ${money(pkg.regularPrice)}, saves ${money(pkg.savingsVsRegular)})` : "") +
         "\nAsk about any course by name for details.",
       actions: [{ label: "View all courses", href: "courses.html" },
         { label: "Refund policy", href: "terms.html#refunds" }],
@@ -342,7 +349,8 @@
         text: pkg.description,
         card: { title: pkg.name, badge: "Enquiries open", rows: [
             ["Launch fee", money(pkg.price) + " (incl. taxes)"],
-            ["Bought separately", money(pkg.individualOfferTotal) + ` — you save ${money(pkg.savings)}`],
+            ["Regular total", money(pkg.regularPrice) + ` — you save ${money(pkg.savingsVsRegular)} (58% OFF)`],
+            ["Bought separately", money(pkg.individualOfferTotal) + ` at launch fees — package saves another ${money(pkg.savings)}`],
             ["Duration", pkg.duration],
             ["Mentor sessions", "3 included (45 minutes each)"] ],
           note: "The Low-Level Design module starts once its faculty is confirmed — you will be told before you pay." },
@@ -495,9 +503,9 @@
 
     if (has(q, "fee", "fees", "price", "cost", "charges", "tuition", "how much"))
       if (course) return courseAnswer(course,
-          `${course.name} launch fee is ${course.price == null ? "to be announced" : money(course.price) + ", inclusive of taxes"}.`);
+          `${course.name} launch fee is ${feeText(course)}, inclusive of taxes.`);
       else if (ctx && q.split(" ").length <= 4 && !has(q, "courses")) return courseAnswer(ctx,
-          `${ctx.name} launch fee is ${ctx.price == null ? "to be announced" : money(ctx.price) + ", inclusive of taxes"}.`);
+          `${ctx.name} launch fee is ${feeText(ctx)}, inclusive of taxes.`);
       else return feesAnswer();
 
     if (has(q, "courses", "course list", "all courses", "what courses", "catalogue", "catalog", "options") && !course)

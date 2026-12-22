@@ -6,18 +6,25 @@ Live Server or any static host (GitHub Pages compatible).
 
 Leadership: Shaik Umar Farooq — Founder; Shaik Shamiulla — Co-founder.
 
-## Courses and launch fees (inclusive of taxes)
+## Courses and launch-offer fees (inclusive of taxes)
 
-- Java Backend Development (Java + SQL + Spring Boot + Git & GitHub): ₹16,749 — about 2.5 months
-- Data Structures & Algorithms: ₹7,999 — 2 months
-- HTML & CSS: ₹2,999 — 1 month
-- Git & GitHub: ₹1,999 — 2 weeks
-- Low-Level Design: ₹5,499 — 2 months (coming soon, faculty to be confirmed)
-- High-Level Design: ₹9,999 — 2 months (coming soon)
-- AI & Agents: ₹3,999 — 21 days (coming soon)
-- Python & Data Foundations: fee to be announced (coming soon)
-- Complete Developer Package: ₹21,999 (Java Backend + DSA + LLD + HTML & CSS;
-  separately ₹33,246, saving ₹11,247; about 6–7 months)
+Launch fees are shown against the regular fee; the regular fee applies after
+the launch offer ends.
+
+| Course | Launch fee | Regular fee | You save |
+| --- | ---: | ---: | ---: |
+| Java Backend Development (Java + SQL + Spring Boot + Git & GitHub) | ₹16,749 | ₹25,000 | ₹8,251 (33% off) |
+| Data Structures & Algorithms | ₹7,999 | ₹11,999 | ₹4,000 (33% off) |
+| HTML & CSS | ₹2,999 | ₹5,999 | ₹3,000 (50% off) |
+| Git & GitHub | ₹1,999 | ₹3,999 | ₹2,000 (50% off) |
+| Low-Level Design (coming soon) | ₹5,499 | ₹8,999 | ₹3,500 (39% off) |
+| High-Level Design (coming soon) | ₹9,999 | ₹15,000 | ₹5,001 (33% off) |
+| AI & Agents (coming soon) | ₹3,999 | ₹7,999 | ₹4,000 (50% off) |
+| Python & Data Foundations (coming soon) | To be announced | — | — |
+| Complete Developer Package | ₹21,999 | ₹51,997 | ₹29,998 (58% off) |
+
+Package includes Java Backend + DSA + LLD + HTML & CSS (separately ₹33,246 at
+launch fees, saving a further ₹11,247; about 6–7 months).
 
 Coming-soon courses take no payment until faculty and batch dates are confirmed.
 

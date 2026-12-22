@@ -367,3 +367,31 @@ html[data-theme="light"] .cx-chat-btn{
   box-shadow:0 14px 32px rgba(109,40,217,.45)}
 html[data-theme="light"] .icon-btn{background:#f0eaff;border-color:#cfc0f5}
 html[data-theme="light"] a{text-underline-offset:3px}
+
+/* launch-offer discount presentation */
+.price-block{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.launch-pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:#451a03;background:linear-gradient(90deg,#fbbf24,#f59e0b);padding:.24rem .65rem;border-radius:999px;
+  box-shadow:0 2px 10px rgba(245,158,11,.45)}
+.launch-pill-light{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#451a03;margin-bottom:.6rem}
+.price-line{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.regular-price{color:var(--muted);font-size:1.05rem;font-weight:600;text-decoration:line-through;
+  text-decoration-color:#ef4444;text-decoration-thickness:2px}
+.regular-price-big{font-size:1.35rem}
+.regular-price-light{color:#ddd6fe}
+.save-badge{position:relative;overflow:hidden;display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:.04em;
+  color:#fff;background:linear-gradient(90deg,#dc2626,#ea580c);padding:.32rem .75rem;border-radius:8px;
+  box-shadow:0 3px 12px rgba(220,38,38,.4)}
+.save-badge::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);animation:save-shine 2.8s ease-in-out infinite}
+@keyframes save-shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.save-badge-big{font-size:.95rem;padding:.45rem .95rem;margin:.35rem 0 .7rem}
+.price-note{font-size:.78rem;color:var(--muted)}
+.enrol-card .launch-pill{margin-bottom:.6rem}
+.enrol-card .big-price{margin:.1rem 0}
+.package-price .price-line strong{font-size:2.6rem}
+.cx-save{color:#dc2626;font-weight:800}
+html[data-theme="dark"] .cx-save{color:#fca5a5}
+.cx-regular{text-decoration:line-through;text-decoration-color:#ef4444;text-decoration-thickness:2px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.save-badge::after{animation:none}}
