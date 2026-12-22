@@ -1,350 +1,43 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <title>Course details | Codrax Academy</title>
-
-  <meta name="description"
-        content="Explore live online courses at Codrax Academy with assignments, hands-on projects, weekend TA support, mentor guidance, and monthly mocks.">
-
-  <meta name="theme-color" content="#142e4e">
-
-  <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <!-- Render the course before attaching the site interactions. -->
-  <script src="course-page.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="course-data.js" defer></script>
-  <script src="chatbot.js" defer></script>
-
-  <style>
-    /* Shared styling for the seven individual course pages. */
-    .course-layout {
-      grid-template-columns:
-        minmax(0, 1.5fr) minmax(0, 1fr);
-    }
-
-    .course-layout > * {
-      min-width: 0;
-    }
-
-    .course-heading h1 {
-      overflow-wrap: break-word;
-    }
-
-    .curriculum-panel {
-      padding: 30px;
-      background: #edf4ec;
-      border: 1px solid #d3e2d2;
-      border-radius: 12px;
-    }
-
-    .curriculum-panel h2 {
-      font-size: clamp(27px, 3vw, 36px);
-    }
-
-    .curriculum-panel > p {
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .learning-outcomes {
-      display: grid;
-      gap: 15px;
-      margin: 25px 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .learning-outcomes li {
-      position: relative;
-      padding-left: 27px;
-      color: #263f34;
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    .learning-outcomes li::before {
-      content: "✓";
-      position: absolute;
-      top: 0;
-      left: 0;
-      color: #416f60;
-      font-weight: 700;
-    }
-
-    .curriculum-note-text {
-      padding-top: 18px;
-      border-top: 1px solid #cddccc;
-      font-size: 13px !important;
-    }
-
-    .course-support {
-      padding-top: 35px;
-    }
-
-    .support-heading {
-      font-size: 28px;
-    }
-
-    .course-support ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .course-support li {
-      padding: 18px 0;
-      border-bottom: 1px solid #dfe5ea;
-    }
-
-    .course-support strong {
-      display: block;
-      font-size: 15px;
-      color: #182c43;
-    }
-
-    .course-support li span {
-      display: block;
-      margin-top: 6px;
-      color: #607081;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .enrol-card .course-regular-fee {
-      margin-bottom: 8px;
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .course-regular-fee del {
-      margin-left: 5px;
-      text-decoration-thickness: 1.5px;
-    }
-
-    .enrol-card .price {
-      color: #142e4e;
-      font-size: 46px;
-      overflow-wrap: anywhere;
-    }
-
-    .enrol-card .course-offer-label {
-      margin: 5px 0 12px;
-      color: #416f60;
-      font-size: 13px;
-    }
-
-    .course-saving {
-      display: inline-block;
-      margin-bottom: 15px;
-      padding: 6px 11px;
-      background: #e5f1e7;
-      color: #355d40;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .enrol-card dl > div {
-      gap: 15px;
-    }
-
-    .enrol-card dd {
-      margin-left: 0;
-    }
-
-    .bundle-nudge {
-      margin-top: 25px;
-      padding-top: 24px;
-      border-top: 1px solid #dfe5ea;
-    }
-
-    .bundle-nudge h3 {
-      margin-bottom: 12px;
-      font-size: 23px;
-    }
-
-    .bundle-nudge .eyebrow {
-      font-size: 9px;
-    }
-
-    .bundle-nudge p {
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .bundle-comparison del {
-      white-space: nowrap;
-    }
-
-    .bundle-price {
-      display: block;
-      margin: 10px 0;
-      color: #142e4e;
-      font-family: Manrope, sans-serif;
-      font-size: 33px;
-      line-height: 1.2;
-    }
-
-    .bundle-nudge .bundle-saving {
-      color: #416f60;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 900px) {
-      .course-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
-      }
-
-      .enrol-card {
-        position: static;
-      }
-
-      .course-heading h1 {
-        font-size: clamp(34px, 7vw, 48px);
-      }
-    }
-
-    @media (max-width: 550px) {
-      .curriculum-panel,
-      .enrol-card {
-        padding: 23px;
-      }
-
-      .learning-outcomes li {
-        font-size: 14px;
-      }
-
-      .support-heading {
-        font-size: 25px;
-      }
-
-      .enrol-card .price {
-        font-size: 40px;
-      }
-
-      .curriculum-panel .button,
-      .end-cta .button {
-        white-space: normal;
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand"
-         href="index.html"
-         aria-label="Codrax Academy home">
-        <img src="images/logo.png" alt="Codrax Academy Logo" class="brand-logo" width="54" height="54">
-        <span>
-          Codrax
-          <span class="brand-sub">ACADEMY</span>
-        </span>
-      </a>
-
-      <button class="menu-button"
-              type="button"
-              aria-expanded="false"
-              aria-controls="navigation">
-        Menu ☰
-      </button>
-
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="courses.html">Our courses</a>
-        <a href="index.html#benefits">Why Codrax</a>
-        <a href="index.html#faq">FAQs</a>
-
-        <a class="button small"
-           href="contact.html?intent=demo">
-          Request a free demo
-          <span aria-hidden="true">→</span>
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <div id="course-root"></div>
-
-    <noscript>
-      <section class="wrap page-intro">
-        <h1>Explore your next course.</h1>
-        <p>
-          Enable JavaScript to view this course’s full details,
-          or contact us for the curriculum and fees.
-        </p>
-        <a class="button" href="courses.html">
-          View courses and fees →
-        </a>
-        <p>
-          <a href="tel:+917075405512">
-            Call +91 70754 05512
-          </a>
-        </p>
-      </section>
-    </noscript>
-  </main>
-
-  <footer>
-    <div class="wrap footer-top">
-      <div>
-        <a class="brand" href="index.html">
-          <img src="images/logo.png" alt="Codrax Academy Logo" class="brand-logo" width="54" height="54">
-          <span>
-            Codrax
-            <span class="brand-sub">ACADEMY</span>
-          </span>
-        </a>
-
-        <p>
-          Start with understanding.<br>
-          Grow with every line of code.
-        </p>
-      </div>
-
-      <div>
-        <h3>Explore</h3>
-        <a href="courses.html">Courses &amp; fees</a>
-        <a href="index.html#practice">Try a Java lesson</a>
-        <a href="contact.html">Get in touch</a>
-      </div>
-
-      <div>
-        <h3>Let’s talk</h3>
-
-        <a href="mailto:codraxacademy@gmail.com">
-          codraxacademy@gmail.com
-        </a>
-
-        <a href="tel:+917075405512">
-          +91 70754 05512
-        </a>
-
-        <p>Live online classes · Learn from anywhere</p>
-      </div>
-    </div>
-
-    <div class="wrap footer-bottom">
-      <span>© 2026 Codrax Academy</span>
-
-      <div>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms &amp; fee information</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
-this should be pasted to the courses wihtout changes right for now
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot (part of Java Backend Development) | Codrax Academy</title><meta name="description" content="Java Backend Development at Codrax Academy: About 2.5 months, ~30 live sessions, launch fee ₹16,749. Learn Java, SQL and Spring Boot as one guided course. Git &amp; GitHub is included in the backend batch.">
+<meta name="theme-color" content="#4c1d95">
+<meta property="og:title" content="Spring Boot (part of Java Backend Development) | Codrax Academy"><meta property="og:description" content="Java Backend Development at Codrax Academy: About 2.5 months, ~30 live sessions, launch fee ₹16,749. Learn Java, SQL and Spring Boot as one guided course. Git &amp; GitHub is included in the backend batch."><meta property="og:type" content="website">
+<link rel="canonical" href="https://codraxacademy.com/course-springboot.html">
+<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('codrax-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Codrax Academy home"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="courses.html" class=active>Courses & fees</a><a href="faculty.html">Faculty</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+<a class="btn btn-primary btn-sm" href="contact.html?intent=demo">Request a free demo</a></nav>
+<div class="nav-tools"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">◐</button>
+<button class="icon-btn menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">☰</button></div>
+</div></header><main id="main">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">JAVA + DATABASES + BACKEND DEVELOPMENT</span><span class="badge badge-open">Enquiries open</span>
+<h1>Spring Boot (part of Java Backend Development)</h1><p class="lead">Learn Java, SQL and Spring Boot as one guided course. Git &amp; GitHub is included in the backend batch.</p></div></section>
+<section class="wrap section course-layout"><div>
+<h2>What you will learn</h2><ul class="ticks big"><li>Write and explain Java programs using OOP and core language features.</li><li>Query relational databases and build data-backed features.</li><li>Build REST APIs with Spring Boot, test them, and deploy a backend project.</li><li>Use Git and GitHub to track and share your project work.</li><li>Use GPT as a coding assistant, then review, test and explain its suggestions.</li></ul>
+<h2>Course outline</h2><div class="grid grid-2"><article class='card pad'><h3>Java foundations and advanced programming</h3><ul class='ticks'><li>Introduction to OOP</li><li>Classes, objects and core Java</li><li>Generics</li><li>Collections</li><li>Streams and lambdas</li><li>Threads and executors</li><li>Synchronization and semaphores</li><li>Problem solving and Java practice</li></ul></article><article class='card pad'><h3>Databases and SQL · 15 days</h3><ul class='ticks'><li>DBMS and relational model</li><li>Keys</li><li>CRUD</li><li>Joins</li><li>Aggregate queries</li><li>Subqueries and views</li><li>Indexing</li><li>Transactions</li><li>Schema design</li></ul></article><article class='card pad'><h3>Spring Boot backend project · 1 month</h3><ul class='ticks'><li>Backend foundations and Git</li><li>OOP in a backend project</li><li>Spring Boot, dependency injection, IoC and MVC</li><li>REST, APIs and HTTP</li><li>Third-party API calls and exception handling</li><li>Spring requests and ResponseEntity</li><li>ORMs, models and cardinalities</li><li>Spring Data JPA, JDBC, Hibernate and repository pattern</li><li>Inheritance, IDs and JPA queries</li><li>Fetch types, N+1 problem and projections</li><li>Pagination, searching and sorting</li><li>Redis API optimisation</li><li>AWS: EC2 and RDS</li><li>Deployment: EBS, VPC and Route 53</li><li>Payment flow: callbacks, webhooks and Stripe integration</li></ul></article><article class='card pad'><h3>Version control · included</h3><ul class='ticks'><li>Git basics</li><li>Repositories and commits</li><li>Branches and merging</li><li>GitHub collaboration</li><li>Using Git throughout the backend project</li></ul></article><article class='card pad'><h3>AI-assisted development</h3><ul class='ticks'><li>Use GPT to clarify concepts and explore approaches</li><li>Review generated code for correctness and security</li><li>Test AI suggestions and explain the final implementation</li></ul></article></div>
+<h2>Certificate</h2><p>Certificate of Completion issued by Codrax Academy on completing the course and capstone project. This is a skill certificate, not a degree or diploma.</p></div>
+<aside class="card pad enrol-card"><span class="price-label">Launch fee (inclusive of taxes)</span>
+<strong class="price big-price">₹16,749</strong>
+<ul class="facts"><li><span>Duration</span>About 2.5 months</li><li><span>Live sessions</span>~30 live sessions · 3/week</li>
+<li><span>Format</span>Live online; recordings shared for revision during the course</li>
+<li><span>Instructor</span>Shaik Umar Farooq</li><li><span>Level</span>Beginners welcome</li>
+<li><span>Mentoring</span>1 mentor session (45 minutes) included, booked during your programme.</li><li><span>Next batch</span>To be announced — join the enquiry list</li></ul>
+<a class="btn btn-primary btn-block" href="contact.html?course=java&amp;intent=demo">Request a free demo</a>
+<p class="small">Refund policy: full refund before batch start, pro-rata in the first 7 days. <a href="terms.html#refunds">Details</a>.</p><p class='note'>Next batch: to be announced — join the enquiry list and we will share dates first.</p></aside></section></main><footer><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<p>Live online programming education. Start with understanding, grow with every line of code.</p>
+<p class="muted">Student login — coming soon.</p></div>
+<div><h3>Explore</h3><a href="courses.html">Courses &amp; fees</a><a href="courses.html#package">Complete Developer Package</a><a href="faculty.html">Faculty</a><a href="gallery.html">Project ideas</a><a href="blog.html">Blog</a></div>
+<div><h3>Policies</h3><a href="terms.html#refunds">Refund policy</a><a href="terms.html#certificate">Certificate policy</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a></div>
+<div><h3>Contact</h3><a href="mailto:codraxacademy@gmail.com">codraxacademy@gmail.com</a><a href="tel:+917075405512">+91 70754 05512</a>
+<p>Codrax Academy · Live online classes, learn from anywhere in India.</p>
+<!-- TODO(owner): add registered business address / city and enquiry hours here once confirmed. --></div>
+</div><div class="wrap footer-bottom"><span>© 2026 Codrax Academy</span><span>Skill courses with a Certificate of Completion — not a degree or diploma.</span></div></footer>
+<script src="course-data.js" defer></script><script src="site.js" defer></script><script src="chatbot.js" defer></script></body></html>

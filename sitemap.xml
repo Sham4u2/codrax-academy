@@ -1,65 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://codraxacademy.com/</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/about.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/courses.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-java.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-sql.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-springboot.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-dsa.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-lld.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-hld.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-git.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-html-css.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/course-ai-agents.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/package.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/faculty.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/gallery.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/contact.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/blog-java-roadmap.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/blog-about-codrax.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/blog.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/blog-programming-roadmap.html</loc>
-  </url>
-  <url>
-    <loc>https://codraxacademy.com/blog-springboot.html</loc>
-  </url>
+<url><loc>https://codraxacademy.com/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/index.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/courses.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-java.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-dsa.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-html-css.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-git.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-lld.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-hld.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-ai-agents.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-sql.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-springboot.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/course-python-data.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/about.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/faculty.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/gallery.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/blog.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/blog-about-codrax.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/blog-java-roadmap.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/blog-programming-roadmap.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/blog-springboot.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/contact.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/privacy.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://codraxacademy.com/terms.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

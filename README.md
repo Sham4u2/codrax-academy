@@ -1,87 +1,43 @@
 # Codrax Academy website
 
-## Run locally
+Static site for Codrax Academy (codraxacademy.com) — online programming and
+software-engineering courses in India. No build step: open `index.html` with
+Live Server or any static host (GitHub Pages compatible).
 
-Open this folder in VS Code and use Live Server to open `index.html`. Keep the
-HTML, JavaScript, CSS and `images` folder together. The site does not need an
-npm build.
+## Courses and launch fees (inclusive of taxes)
 
-## Courses and current fees
+- Java Backend Development (Java + SQL + Spring Boot + Git & GitHub): ₹16,749 — about 2.5 months
+- Data Structures & Algorithms: ₹7,999 — 2 months
+- HTML & CSS: ₹2,999 — 1 month
+- Git & GitHub: ₹1,999 — 2 weeks
+- Low-Level Design: ₹5,499 — 2 months (coming soon, faculty to be confirmed)
+- High-Level Design: ₹9,999 — 2 months (coming soon)
+- AI & Agents: ₹3,999 — 21 days (coming soon)
+- Python & Data Foundations: fee to be announced (coming soon)
+- Complete Developer Package: ₹21,999 (Java Backend + DSA + LLD + HTML & CSS;
+  separately ₹33,246, saving ₹11,247; about 6–7 months)
 
-- Java Backend Development (Java + SQL + Spring Boot + Git & GitHub): ₹16,749
-- Data Structures & Algorithms: ₹7,999
-- Low-Level Design: ₹5,499
-- Git & GitHub: ₹1,999
-- HTML & CSS: ₹2,999
-- High-Level Design: ₹9,999 (listed regular fee ₹15,000)
-- AI & Agents: ₹3,999 (listed regular fee ₹7,999)
-- Complete Developer Package: ₹21,999; includes Java Backend Development,
-  DSA, LLD and HTML & CSS. Git & GitHub is counted once inside the backend
-  batch. The listed individual launch fees total ₹33,246; package difference
-  is ₹11,247.
+Coming-soon courses take no payment until faculty and batch dates are confirmed.
 
-Mentoring: 1 session with the Java Backend Development batch and 3 sessions
-total with the complete package. Standalone courses do not include mentor
-sessions. The published durations are Java (1 month), SQL (15 days), Spring
-Boot (1 month), LLD (2 months), HLD (2 months) and AI & Agents (21 days). DSA,
-Git & GitHub, HTML & CSS, and the complete package sequence need confirmation.
+## Policies
 
-## Main files
+- Refund: full refund before batch start; pro-rata within the first 7 days;
+  full refund if Codrax cancels the batch. See `terms.html#refunds`.
+- Certificate: Certificate of Completion from Codrax Academy after completing
+  the course and capstone project. A skill certificate, not a degree/diploma.
+  No UGC/AICTE approval is claimed.
 
-- `index.html` — homepage and interactive Java quiz
-- `courses.html` — combined backend batch, package and course catalogue
-- `course-data.js` — course fees, durations, topic lists and highlights
-- `courses-page.js` — homepage and catalogue cards
-- `course-page.js` — data-driven course details
-- `course-hld.html`, `course-ai-agents.html` — added course detail pages
-- `chatbot.js` — prepared course FAQ assistant
-- `launch.js` — demo enquiry form submission
-- `style.css` — shared responsive site styling
-- `dashboard.html` — frontend dashboard demonstration; real accounts and
-  access control require the Java backend
+## Structure
 
-Course outlines show selected topics. Confirm final dates, times, class length,
-teaching language, recording access, certificate conditions, support hours,
-mentor booking rules and written payment/refund terms before enrolment.
+- `course-data.js` — single source for catalogue data (fees, durations, status)
+- `style.css` — design system with light/dark themes (dark-violet accent)
+- `site.js` — theme toggle, mobile menu, enquiry form (mailto/WhatsApp)
+- `chatbot.js` — local FAQ assistant over `course-data.js`
+- `_archive/` — retired dashboard prototype and old renderers; do not deploy
+
+Student login/dashboard is not live yet; `login.html` and `dashboard.html`
+show a "coming soon" page.
 
 ## Contact
 
-Email: codraxacademy@gmail.com  
-Phone: +91 70754 05512
-
-
-# Codrax Academy dashboard bundle
-
-## Frontend files
-
-Keep these four files together and serve `dashboard.html` with Live Server:
-
-- `dashboard.html`: page structure
-- `dashboard.css`: layout, theme, and responsive styles
-- `dashboard.js`: role-specific pages and API interactions
-- `dashboard.config.js`: backend base URL
-
-Change the API base URL only in `dashboard.config.js` when the backend address changes.
-
-## Admin learner detail endpoint
-
-The Admin Performance page's “View learner details” button calls:
-
-`GET /api/admin/students/{studentId}/dashboard`
-
-It expects JSON with `studentId`, `studentName`, `studentEmail`, `enrollments`, `courseProgress`, `attendance`, `assignments`, and `supportRequests`. The matching DTO, service, and controller are in `backend/com/codestart/codraxacademy/`.
-
-Add this rule to `SecurityConfig` before `.anyRequest().denyAll()`:
-
-```java
-.requestMatchers(HttpMethod.GET, "/api/admin/students/**")
-.hasRole("ADMIN")
-```
-
-No database migration is needed. The service uses existing student, enrollment, attendance, assignment, submission, and support records.
-
-If `AdminStudentProgressResponse` already exists, do not create a duplicate. Ensure it has the field names used by the dashboard and the learner dashboard service.
-
-## Future updates
-
-Adding students, courses, batches, or lessons should come from backend data and should not require editing the dashboard. New features still need code, but the dashboard is separated by responsibility and no longer needs to be replaced as one large HTML file.
+Email: codraxacademy@gmail.com · Phone/WhatsApp: +91 70754 05512

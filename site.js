@@ -1,74 +1,55 @@
-const menu = document.querySelector('.menu-button');
-
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  document.querySelector('#navigation').classList.toggle('open', open);
-});
-
-document.querySelectorAll('#navigation a').forEach((a) => {
-  a.addEventListener('click', () => {
-    menu.setAttribute('aria-expanded', 'false');
-    document.querySelector('#navigation').classList.remove('open');
+/* Codrax Academy site interactions: theme toggle, mobile menu, enquiry form. */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("codrax-theme", next); } catch (e) {}
   });
-});
-
-document.querySelectorAll('[data-answer]').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('[data-answer]').forEach((b) => {
-      b.classList.remove('selected');
-      b.setAttribute('aria-pressed', 'false');
-    });
-
-    button.classList.add('selected');
-    button.setAttribute('aria-pressed', 'true');
-
-    const correct = button.dataset.answer === 'right';
-    document.querySelector('#answer-feedback').textContent = correct
-      ? 'Correct! Java prints 1, 2, and 3 on separate lines. After i becomes 4, i <= 3 is false, so the loop stops.'
-      : 'Try again. The loop starts at 1 and includes 3. It stops before printing 4. Which option matches?';
+  const menuBtn = document.querySelector(".menu-button");
+  const nav = document.getElementById("navigation");
+  if (menuBtn && nav) menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
   });
-});
 
-const form = document.querySelector('#enquiryForm');
-
-if (form) {
+  const form = document.getElementById("enquiry-form");
+  if (!form) return;
   const params = new URLSearchParams(location.search);
-
-  for (const key of ['course', 'intent']) {
-    const el = form.elements.namedItem(key);
-    const value = params.get(key);
-    if (value && [...el.options].some((o) => o.value === value)) {
-      el.value = value;
+  const courseSel = form.querySelector('[name="course"]');
+  if (params.get("course") && courseSel) courseSel.value = params.get("course");
+  const intent = params.get("intent") || "demo";
+  let route = "email";
+  form.querySelectorAll("[data-route]").forEach(btn =>
+    btn.addEventListener("click", () => { route = btn.dataset.route; }));
+  form.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const d = new FormData(form);
+    const name = String(d.get("name") || "").trim();
+    const phone = String(d.get("phone") || "").trim();
+    const status = document.getElementById("form-status");
+    if (!name || !phone) { status.textContent = "Please add your name and phone number so we can reply."; return; }
+    const courseName = courseSel && courseSel.value
+      ? courseSel.options[courseSel.selectedIndex].text : "Help me choose";
+    const lines = [
+      intent === "waitlist" ? "Hello Codrax Academy, please add me to the waitlist."
+                            : "Hello Codrax Academy, I would like to request a free demo.",
+      "Name: " + name, "Phone: " + phone,
+      "Email: " + (String(d.get("email") || "").trim() || "-"),
+      "Course interest: " + courseName,
+      "Message: " + (String(d.get("message") || "").trim() || "-")
+    ];
+    const body = lines.join("\n");
+    if (route === "whatsapp") {
+      window.open("https://wa.me/917075405512?text=" + encodeURIComponent(body), "_blank", "noopener");
+      status.textContent = "WhatsApp opened with your enquiry ready — press send there to submit it.";
+    } else {
+      location.href = "mailto:codraxacademy@gmail.com?subject=" +
+        encodeURIComponent("Codrax Academy enquiry — " + courseName) +
+        "&body=" + encodeURIComponent(body);
+      status.textContent = "Your email app opened with a draft — press send there to submit it. No email app? Message us on WhatsApp instead.";
     }
-  }
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const value = (name) => form.elements.namedItem(name).value.trim();
-    const course = form.elements.namedItem('course').selectedOptions[0].text;
-    const intent = form.elements.namedItem('intent').selectedOptions[0].text;
-
-    const body = [
-      'Request: ' + intent,
-      'Name: ' + value('studentName'),
-      'Email: ' + value('email'),
-      'Phone: ' + value('phone'),
-      'Stage: ' + value('year'),
-      'Course: ' + course,
-      'Message: ' + value('message')
-    ].join('\n');
-
-    const url = 'mailto:codraxacademy@gmail.com'
-      + '?subject=' + encodeURIComponent(intent + ' — ' + course)
-      + '&body=' + encodeURIComponent(body);
-
-    const fallback = document.querySelector('#emailFallback');
-    fallback.href = url;
-    fallback.hidden = false;
-
-    document.querySelector('#formMessage').textContent =
-      'Your enquiry is ready. Click Open prepared email below, then send it from your email app. Nothing has been submitted or saved here.';
   });
-}
+})();

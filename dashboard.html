@@ -1,85 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090D">
-  <meta name="description" content="Codrax Academy learning dashboard.">
-  <title>Dashboard | Codrax Academy</title>
-  <link rel="stylesheet" href="./dashboard.css?v=20261213-complete">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to dashboard</a>
-  <header class="topbar">
-    <button class="icon-btn" id="menu-open" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="drawer">
-      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-    <div class="brand"><span class="logo">&lt;/&gt;</span><div><b>CODRAX</b><small>ACADEMY</small></div></div>
-    <div class="course-state"><div class="active-status">Learning space active</div><small id="header-batch"></small></div>
-    <div class="top-spacer"></div>
-    <div class="header-streaks" aria-label="Your learning streaks">
-      <button class="streak-chip" type="button" data-page="progress" title="Consecutive learning days"><span data-icon="flame"></span><strong id="header-learning-streak">0</strong><span>Learning</span></button>
-      <button class="streak-chip" type="button" data-page="progress" title="Consecutive completed classes attended"><span data-icon="flame"></span><strong id="header-attendance-streak">0</strong><span>Classes</span></button>
-      <button class="streak-chip" type="button" data-page="progress" title="Consecutive days with accepted coding submissions"><span data-icon="flame"></span><strong id="header-problem-streak">0</strong><span>Coding days</span></button>
-    </div>
-    <button class="top-chip" type="button" data-page="progress" data-student-hide-progress>My progress</button>
-    <button class="top-chip" type="button" data-page="support">Ask support</button>
-    <button class="top-chip" id="logout-button" type="button">Log out</button>
-    <button class="top-chip theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
-      <span id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Light mode</span>
-    </button>
-  </header>
-
-  <div class="demo-note">Signed-in account access · Features are determined by your assigned role.</div>
-  <nav class="subnav" aria-label="Workspace navigation">
-    <button data-page="home" class="active">Home</button><button data-page="classroom">Classroom</button>
-    <button data-page="curriculum">Courses &amp; curriculum</button><button data-page="assignments">Assignments</button><button data-page="activity">Activity</button>
-    <button data-page="adminStudents" data-admin-only hidden>Students</button><button data-page="adminInstructors" data-admin-only hidden>Instructors</button><button data-page="adminBatches" data-admin-only hidden>Batches</button><button data-page="adminAttendance" data-admin-only hidden>Attendance</button>
-    <button data-page="progress" data-student-hide-progress>Performance</button><button data-page="support">TA &amp; mentor support</button>
-    <button data-page="manage" data-staff hidden>Manage classroom</button>
-  </nav>
-  <main id="main" tabindex="-1"><div id="screen"></div><noscript>Enable JavaScript to view this dashboard.</noscript></main>
-  <div class="drawer-overlay" id="overlay" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Dashboard navigation" hidden>
-    <div class="drawer-top"><div class="brand"><span class="logo">&lt;/&gt;</span><b>CODRAX</b></div>
-      <button class="icon-btn" id="menu-close" aria-label="Close navigation" data-icon="close"></button></div>
-    <button class="menu-link" data-page="home"><span data-icon="home"></span><span>Home</span></button>
-    <div class="menu-group"><h3>LEARN AND PRACTISE</h3>
-      <button class="menu-link" data-page="curriculum"><span data-icon="book"></span><span>Curriculum and classes<small>Your modules, lessons and recordings</small></span></button>
-      <button class="menu-link" data-page="classroom"><span data-icon="play"></span><span>Classroom<small>Your next class and current assignment</small></span></button>
-      <button class="menu-link" data-page="assignments"><span data-icon="check"></span><span>Problems and assignments</span></button><button class="menu-link" data-page="activity"><span data-icon="calendar"></span><span>Activity &amp; reminders</span></button>
-      <button class="menu-link" data-page="progress" data-student-hide-progress><span data-icon="chart"></span><span>Learning performance<small>Attendance, completion and streaks</small></span></button>
-    </div>
-    <div class="menu-group">
-      <h3>GUIDANCE AND SUPPORT</h3>
-      <button class="menu-link" data-page="support">
-        <span data-icon="help">
-          
-        </span><span>Teaching assistant help</span></button>
-      <button class="menu-link" data-page="support"><span data-icon="user"></span><span>Mentor sessions</span></button>
-      <button class="menu-link" data-page="support"><span data-icon="calendar"></span><span>Monthly mock assessments</span></button>
-    </div>
-    <div class="menu-group" data-admin-only hidden><h3>ACADEMY DIRECTORY</h3>
-      <button class="menu-link" data-page="adminStudents"><span data-icon="user"></span><span>Students</span></button>
-      <button class="menu-link" data-page="adminInstructors"><span data-icon="book"></span><span>Instructors</span></button><button class="menu-link" data-page="adminBatches"><span data-icon="calendar"></span><span>Batches</span></button><button class="menu-link" data-page="adminAttendance"><span data-icon="check"></span><span>Attendance</span></button>
-    </div>
-    <div class="menu-group"><h3>YOUR ACCOUNT</h3>
-      <button class="menu-link" data-page="account"><span data-icon="user"></span><span>Personal details</span></button>
-      <button class="menu-link" data-page="support"><span data-icon="help"></span><span>Contact the academy</span></button>
-      <button class="menu-link" data-page="manage" data-staff hidden><span data-icon="book"></span><span>Manage classroom</span></button>
-    </div>
-  </aside>
-  <div class="toast" id="toast" role="status" hidden></div>
-  <button class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat"><span data-icon="chat"></span>Ask Codrax</button>
-  <section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
-    <div class="chat-header row"><strong id="chat-title">Codrax support assistant</strong>
-      <button class="icon-btn" id="chat-close" aria-label="Close assistant" data-icon="close"></button></div>
-    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
-    <form id="chat-form"><input id="chat-input" aria-label="Your question" placeholder="How can I find my recording?" maxlength="300" required autocomplete="off">
-      <button class="btn" type="submit">Send</button></form>
-    <small>Prepared FAQ answers · Chat is not saved</small>
-  </section>
-  <script src="./dashboard.config.js" defer></script>
-  <script src="./dashboard.js?v=20261213-complete" defer></script>
-</body>
-</html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student dashboard — coming soon | Codrax Academy</title><meta name="description" content="Codrax Academy student dashboard is coming soon.">
+<meta name="theme-color" content="#4c1d95">
+<meta property="og:title" content="Student dashboard — coming soon | Codrax Academy"><meta property="og:description" content="Codrax Academy student dashboard is coming soon."><meta property="og:type" content="website">
+<link rel="canonical" href="https://codraxacademy.com/dashboard.html">
+<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('codrax-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Codrax Academy home"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="courses.html">Courses & fees</a><a href="faculty.html">Faculty</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+<a class="btn btn-primary btn-sm" href="contact.html?intent=demo">Request a free demo</a></nav>
+<div class="nav-tools"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">◐</button>
+<button class="icon-btn menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">☰</button></div>
+</div></header><main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">Student login</span>
+<h1>Coming soon.</h1><p class="lead">The student dashboard is being built. Enrolled learners currently receive class links and materials directly from the academy.</p>
+<div class="cta-row"><a class="btn btn-primary" href="contact.html">Contact us</a><a class="btn btn-ghost" href="courses.html">Explore courses</a></div></div></section></main><footer><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<p>Live online programming education. Start with understanding, grow with every line of code.</p>
+<p class="muted">Student login — coming soon.</p></div>
+<div><h3>Explore</h3><a href="courses.html">Courses &amp; fees</a><a href="courses.html#package">Complete Developer Package</a><a href="faculty.html">Faculty</a><a href="gallery.html">Project ideas</a><a href="blog.html">Blog</a></div>
+<div><h3>Policies</h3><a href="terms.html#refunds">Refund policy</a><a href="terms.html#certificate">Certificate policy</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a></div>
+<div><h3>Contact</h3><a href="mailto:codraxacademy@gmail.com">codraxacademy@gmail.com</a><a href="tel:+917075405512">+91 70754 05512</a>
+<p>Codrax Academy · Live online classes, learn from anywhere in India.</p>
+<!-- TODO(owner): add registered business address / city and enquiry hours here once confirmed. --></div>
+</div><div class="wrap footer-bottom"><span>© 2026 Codrax Academy</span><span>Skill courses with a Certificate of Completion — not a degree or diploma.</span></div></footer>
+<script src="course-data.js" defer></script><script src="site.js" defer></script><script src="chatbot.js" defer></script></body></html>

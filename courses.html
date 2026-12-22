@@ -1,115 +1,102 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-  <title>Courses and fees | Codrax Academy</title>
-  <meta name="description" content="Explore Codrax Academy's Java Backend, DSA, Low-Level Design, Git, HLD and AI Agents courses. See course duration, topic highlights and fees.">
-  <meta name="theme-color" content="#142e4e">
-  <meta property="og:title" content="Courses and fees | Codrax Academy">
-  <meta property="og:description" content="Live classes, hands-on coding practice, weekend TA support and course options at Codrax Academy.">
-  <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <script src="course-data.js" defer></script>
-  <script src="courses-page.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="chatbot.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Codrax Academy home">
-        <img src="images/logo.png" alt="Codrax Academy Logo" class="brand-logo" width="54" height="54">
-        <span>Codrax<span class="brand-sub">ACADEMY</span></span>
-      </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="blog.html">Blog</a><a href="index.html">Home</a>
-        <a href="#course-catalog">Courses</a>
-        <a href="index.html#benefits">Why Codrax</a>
-        <a href="index.html#faq">FAQs</a>
-        <a class="button small" href="contact.html?intent=demo">Request a free demo</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="catalog-page">
-    <section class="wrap catalog-intro">
-      <span class="eyebrow">LEARN BY BUILDING</span>
-      <h1>Build your foundation.<br><em>Make the ideas work.</em></h1>
-      <p>Three live online classes each week. Assignments after every class. Weekend teaching assistant support and mentor guidance where included.</p>
-      <div class="catalog-proof-row">
-        <span><strong>3×</strong> live classes / week</span>
-        <span><strong>Build</strong> in every course</span>
-        <span><strong>Support</strong> between lessons</span>
-      </div>
-    </section>
-
-    <section class="wrap catalog-section" id="standalone-courses">
-      <div class="catalog-section-heading">
-        <span class="eyebrow">START HERE</span>
-        <span class="eyebrow">CHOOSE YOUR NEXT SKILL</span>
-        <h2>Standalone courses</h2>
-        <p>Browse highlighted topics. Open a course to see its planned outline, learning outcomes, duration and prerequisites.</p>
-      </div>
-      <div class="catalog-grid" id="course-catalog"></div>
-    </section>
-
-    <section class="wrap catalog-main" aria-labelledby="main-course-title">
-      <div class="catalog-section-heading">
-        <h2 id="main-course-title">One Java backend batch.</h2>
-        <p>Java, SQL and Spring Boot are taught together. Git &amp; GitHub is included in the batch.</p>
-      </div>
-      <div id="main-course-card"></div>
-    </section>
-
-    <section class="wrap catalog-package" id="package" aria-labelledby="package-title">
-      <div class="catalog-package-copy">
-        <span class="eyebrow">A BROADER LEARNING PATH</span>
-        <h2 id="package-title">Complete Developer Package</h2>
-        <p data-package-description>Includes Java Backend Development, DSA, Low-Level Design, and HTML &amp; CSS. Git &amp; GitHub is taught within the backend batch.</p>
-        <div class="catalog-package-benefits">
-          <span>Complimentary mentor credits available</span>
-          <span>Git &amp; GitHub included once</span>
-          <span>Live online learning</span>
-        </div>
-      </div>
-      <div class="catalog-package-price">
-        <span>Package launch fee</span>
-        <strong data-package-price>₹21,999</strong>
-        <p data-package-compare>₹33,246 when the same four courses are purchased separately at their listed offer fees.</p>
-        <p class="catalog-savings" data-package-saving>Save ₹11,247</p>
-        <a class="button light" href="contact.html?course=package&amp;intent=demo">Request a free demo →</a>
-        <p class="small-text">Confirm the complete sequence and total programme duration before enrolment.</p>
-      </div>
-    </section>
-
-    <section class="wrap catalog-support">
-      <span class="eyebrow">CONSISTENCY BUILT INTO THE ROUTINE</span>
-      <h2>Practice. Get feedback. Keep going.</h2>
-      <div class="catalog-support-grid">
-        <article><span>01 / LEARN</span><h3>Three live classes weekly</h3><p>Follow a guided routine and practise independently between classes.</p></article>
-        <article><span>02 / IMPLEMENT</span><h3>Assignments after class</h3><p>Write code yourself, run it, and learn to explain your choices.</p></article>
-        <article><span>03 / ASK</span><h3>Weekend TA support</h3><p>Bring doubts and assignment attempts to a teaching assistant.</p></article>
-        <article><span>04 / GROW</span><h3>Mentoring and monthly mocks</h3><p>Mentor sessions are included only where stated on the course. Monthly mocks help review progress.</p></article>
-      </div>
-      <p class="catalog-caveat">Class dates, session length, teaching language, support hours and course durations marked for confirmation will be shared before enrolment.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-top">
-      <div><a class="brand" href="index.html"><img src="images/logo.png" alt="Codrax Academy Logo" class="brand-logo" width="54" height="54"><span>Codrax<span class="brand-sub">ACADEMY</span></span></a><p>Start with understanding.<br>Grow with every line of code.</p></div>
-      <div><h3>Explore</h3><a href="courses.html">Courses &amp; fees</a><a href="index.html#practice">Try a Java quiz</a><a href="contact.html">Contact</a></div>
-      <div><h3>Let’s talk</h3><a href="mailto:codraxacademy@gmail.com">codraxacademy@gmail.com</a><a href="tel:+917075405512">+91 70754 05512</a><p>Live online classes · Learn from anywhere</p></div>
-    </div>
-    <div class="wrap footer-bottom"><span>© 2026 Codrax Academy</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; fee information</a></div></div>
-  </footer>
-</body>
-</html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses and fees | Codrax Academy</title><meta name="description" content="Codrax Academy courses and launch fees: Java Backend ₹16,749, DSA ₹7,999, HTML &amp; CSS ₹2,999, Git ₹1,999, package ₹21,999. Durations, instructors and coming-soon courses listed honestly.">
+<meta name="theme-color" content="#4c1d95">
+<meta property="og:title" content="Courses and fees | Codrax Academy"><meta property="og:description" content="Codrax Academy courses and launch fees: Java Backend ₹16,749, DSA ₹7,999, HTML &amp; CSS ₹2,999, Git ₹1,999, package ₹21,999. Durations, instructors and coming-soon courses listed honestly."><meta property="og:type" content="website">
+<link rel="canonical" href="https://codraxacademy.com/courses.html">
+<link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('codrax-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Codrax Academy home"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="courses.html" class=active>Courses & fees</a><a href="faculty.html">Faculty</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+<a class="btn btn-primary btn-sm" href="contact.html?intent=demo">Request a free demo</a></nav>
+<div class="nav-tools"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">◐</button>
+<button class="icon-btn menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">☰</button></div>
+</div></header><main id="main">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Learn by building</span>
+<h1>Courses &amp; fees</h1><p class="lead">Every course: live online classes (3/week), assignments after each class, weekend doubt support, and a capstone project. Fees below are launch fees, inclusive of taxes.</p>
+<p class="note">Next batch: to be announced — join the enquiry list and we will share dates first. Class days, IST timings and teaching language are confirmed for each batch before enrolment.</p></div></section>
+<section class="wrap section"><h2>All courses</h2><div class="grid grid-3"><article class="card course-card"><img src="images/course-java.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">JAVA + DATABASES + BACKEND DEVELOPMENT</span><span class="badge badge-open">Enquiries open</span></div>
+<h3><a href="course-java.html">Java Backend Development</a></h3><p>Learn Java, SQL and Spring Boot as one guided course. Git &amp; GitHub is included in the backend batch.</p>
+<ul class="ticks"><li>Java, OOP and collections</li><li>Problem solving and core programming</li><li>DBMS, SQL joins and transactions</li><li>Spring Boot, REST APIs and JPA</li></ul>
+<p class="meta">About 2.5 months · ~30 live sessions<br>Instructor: Shaik Umar Farooq</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹16,749</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-java.html">View course</a></div></div></article><article class="card course-card"><img src="images/course-dsa.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">PROBLEM SOLVING · DSA 1–4</span><span class="badge badge-open">Enquiries open</span></div>
+<h3><a href="course-dsa.html">Data Structures &amp; Algorithms</a></h3><p>Practise turning problems into efficient solutions and explain how your code works.</p>
+<ul class="ticks"><li>Time complexity and problem analysis</li><li>Prefix sums, subarrays and matrices</li><li>Hashing, recursion and sorting</li><li>Trees, heaps and graphs</li></ul>
+<p class="meta">2 months · ~24 live sessions<br>Instructor: Shaik Umar Farooq</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹7,999</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-dsa.html">View course</a></div></div></article><article class="card course-card"><img src="images/course-html-css.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">WEB PAGE FOUNDATIONS</span><span class="badge badge-open">Enquiries open</span></div>
+<h3><a href="course-html-css.html">HTML &amp; CSS</a></h3><p>Build the structure and visual layout of responsive web pages.</p>
+<ul class="ticks"><li>Semantic HTML</li><li>Forms and layouts</li><li>Flexbox and Grid</li><li>Responsive design</li></ul>
+<p class="meta">1 month · 12 live sessions<br>Instructor: Shaik Umar Farooq</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹2,999</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-html-css.html">View course</a></div></div></article><article class="card course-card"><img src="images/course-sql.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">VERSION CONTROL · PROJECT COLLABORATION</span><span class="badge badge-open">Enquiries open</span></div>
+<h3><a href="course-git.html">Git &amp; GitHub</a></h3><p>Track changes, manage project history and collaborate through GitHub.</p>
+<ul class="ticks"><li>Repositories and commits</li><li>Branches and merging</li><li>Conflict resolution</li><li>GitHub pull requests</li></ul>
+<p class="meta">2 weeks · 6 live sessions<br>Instructor: Shaik Umar Farooq</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹1,999</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-git.html">View course</a></div></div></article><article class="card course-card"><img src="images/course-lld.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">OBJECT DESIGN · UML · INTERVIEW PRACTICE</span><span class="badge badge-soon">Coming soon — join waitlist</span></div>
+<h3><a href="course-lld.html">Low-Level Design</a></h3><p>Turn requirements into class models and explain design decisions through practical exercises.</p>
+<ul class="ticks"><li>SOLID principles</li><li>Eight object-oriented design patterns</li><li>UML diagrams</li><li>LLD interview approach</li></ul>
+<p class="meta">2 months · ~24 live sessions<br>Instructor: Faculty to be announced</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹5,499</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-lld.html">View course</a></div></div></article><article class="card course-card"><img src="images/course-package.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">SYSTEM DESIGN · DISTRIBUTED SYSTEMS</span><span class="badge badge-soon">Coming soon — join waitlist</span></div>
+<h3><a href="course-hld.html">High-Level Design</a></h3><p>Explore system design choices, trade-offs and distributed-system building blocks.</p>
+<ul class="ticks"><li>Load balancing</li><li>Caching and sharding</li><li>Kafka and Elasticsearch</li><li>Microservices and streaming</li></ul>
+<p class="meta">2 months · ~24 live sessions<br>Instructor: Faculty to be announced</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹9,999</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-hld.html">View course</a></div></div></article><article class="card course-card"><img src="images/approach-coding.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">GENERATIVE AI · AUTOMATION · AGENTS</span><span class="badge badge-soon">Coming soon — join waitlist</span></div>
+<h3><a href="course-ai-agents.html">AI &amp; Agents: From Talking to AI to Building One</a></h3><p>Move from using GPT effectively to understanding retrieval, automation and AI-agent workflows.</p>
+<ul class="ticks"><li>Prompt engineering</li><li>RAG</li><li>AI agents and tools</li><li>Automation and multi-agent systems</li></ul>
+<p class="meta">21 days · 9 live sessions<br>Instructor: Faculty to be announced</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">₹3,999</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-ai-agents.html">View course</a></div></div></article><article class="card course-card"><img src="images/who-can-learn.jpg" alt="" loading="lazy">
+<div class="card-body"><div class="card-top"><span class="eyebrow">PYTHON · EXCEL · DATA</span><span class="badge badge-soon">Coming soon — join waitlist</span></div>
+<h3><a href="course-python-data.html">Python &amp; Data Foundations</a></h3>
+<p>Start with Python and Excel, clean real datasets, and turn them into clear charts and insights — ending in an end-to-end data project.</p>
+<ul class="ticks"><li>Python basics for data work</li><li>Excel cleaning and analysis</li><li>Exploratory data analysis (EDA)</li><li>Capstone data project</li></ul>
+<p class="meta">About 2 months · ~24 live sessions<br>Instructor: Shaik Shamiulla (founder)</p>
+<div class="price-row"><div><span class="price-label">Launch fee</span><strong class="price">To be announced</strong></div>
+<a class="btn btn-ghost btn-sm" href="course-python-data.html">View course</a></div></div></article></div></section>
+<section class="wrap" id="package"><div class="package">
+<div><span class="eyebrow light-eyebrow">A broader learning path</span><h2>Complete Developer Package</h2>
+<p>Includes Java Backend Development, DSA, Low-Level Design and HTML &amp; CSS. Git &amp; GitHub is taught once, inside the Java backend batch.</p>
+<ul class="ticks light-ticks"><li>Sequence: HTML &amp; CSS → Java Backend → DSA → Low-Level Design</li>
+<li>Total duration: about 6–7 months at 3 live classes/week</li>
+<li>3 mentor sessions included (45 minutes each, booked during your programme)</li>
+<li>Note: the Low-Level Design module starts once its faculty is confirmed; you will be told before you pay.</li></ul></div>
+<div class="package-price"><span>Package launch fee</span><strong>₹21,999</strong>
+<p>₹33,246 when the same four courses are bought separately at their launch fees — you save ₹11,247.</p>
+<a class="btn btn-light" href="contact.html?course=package&amp;intent=demo">Request a free demo</a>
+<p class="small">Fees are inclusive of taxes. See the <a href="terms.html#refunds">refund policy</a>.</p></div></div></section>
+<section class="wrap section"><span class="eyebrow">Consistency built into the routine</span>
+<h2>Practice. Get feedback. Keep going.</h2><div class="grid grid-4">
+<article class="card pad"><span class="step">01 / Learn</span><h3>Three live classes weekly</h3><p>Live online classes with space between them to practise and implement each concept yourself.</p></article>
+<article class="card pad"><span class="step">02 / Implement</span><h3>Assignments after class</h3><p>Write code yourself, test it, and learn to explain your choices — every course ends in a capstone project.</p></article>
+<article class="card pad"><span class="step">03 / Ask</span><h3>Weekend doubt support</h3><p>Bring your code, doubts and assignment attempts to weekend group doubt sessions with a teaching assistant.</p></article>
+<article class="card pad"><span class="step">04 / Grow</span><h3>Mentoring &amp; monthly mocks</h3><p>Mentor sessions where included (Java batch: 1; Package: 3). Monthly mock assessments during your programme.</p></article></div>
+<p class="note">Batch days and IST timings are shared when a batch is announced. Teaching language will be confirmed for each batch before enrolment. Support format and hours are confirmed in writing before you pay.</p></section>
+<section class="wrap section"><div class="card pad"><h2>Certificate &amp; refunds, in plain words</h2>
+<p>Certificate of Completion issued by Codrax Academy on completing the course and capstone project. This is a skill certificate, not a degree or diploma.</p><p>Full refund before your batch starts · pro-rata within the first 7 days · full refund if we cancel the batch. <a href="terms.html#refunds">Read the refund policy</a>.</p></div></section></main><footer><div class="wrap footer-grid">
+<div><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="44" height="44"><span>Codrax<small>ACADEMY</small></span></a>
+<p>Live online programming education. Start with understanding, grow with every line of code.</p>
+<p class="muted">Student login — coming soon.</p></div>
+<div><h3>Explore</h3><a href="courses.html">Courses &amp; fees</a><a href="courses.html#package">Complete Developer Package</a><a href="faculty.html">Faculty</a><a href="gallery.html">Project ideas</a><a href="blog.html">Blog</a></div>
+<div><h3>Policies</h3><a href="terms.html#refunds">Refund policy</a><a href="terms.html#certificate">Certificate policy</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a></div>
+<div><h3>Contact</h3><a href="mailto:codraxacademy@gmail.com">codraxacademy@gmail.com</a><a href="tel:+917075405512">+91 70754 05512</a>
+<p>Codrax Academy · Live online classes, learn from anywhere in India.</p>
+<!-- TODO(owner): add registered business address / city and enquiry hours here once confirmed. --></div>
+</div><div class="wrap footer-bottom"><span>© 2026 Codrax Academy</span><span>Skill courses with a Certificate of Completion — not a degree or diploma.</span></div></footer>
+<script src="course-data.js" defer></script><script src="site.js" defer></script><script src="chatbot.js" defer></script></body></html>
