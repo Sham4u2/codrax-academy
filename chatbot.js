@@ -24,7 +24,10 @@
     coures: "course", corse: "course", instalment: "installment",
     instalments: "installments", pythn: "python", javaa: "java",
     begginer: "beginner", beginer: "beginner", recrdings: "recordings",
-    demoo: "demo", syllbus: "syllabus", teachr: "teacher", instrutor: "instructor"
+    demoo: "demo", syllbus: "syllabus", teachr: "teacher", instrutor: "instructor",
+    recommed: "recommend", recomend: "recommend", reccomend: "recommend",
+    suggets: "suggest", sujest: "suggest", freshers: "fresher", studnet: "student",
+    carrer: "career", intervie: "interview", backned: "backend", develper: "developer"
   };
   const norm = raw => String(raw).toLowerCase()
     .replace(/[₹,]/g, " ").replace(/[^a-z0-9&+ ]/g, " ")
@@ -68,10 +71,12 @@
   }
 
   /* ---------- conversation state ---------- */
-  const state = { course: null, greeted: false };
+  const state = { course: null, greeted: false, stage: null, goal: null, experience: null, background: null };
 
   /* ---------- reply builders (text + optional card/actions/chips) ---------- */
-  const HOME_CHIPS = ["Courses & fees", "Free demo", "Refund policy", "Certificate", "Talk to us"];
+  const HOME_CHIPS = ["Recommend a course", "Courses & fees", "Free demo", "Refund policy", "Certificate", "Talk to us"];
+  const GOAL_CHIPS = ["Backend job", "Data career", "Web basics", "Interview prep", "AI & Agents", "Not sure yet"];
+  const EXP_CHIPS = ["Complete beginner", "Know basics", "Already coding"];
   const courseChips = c => c
     ? [`${shortName(c)} fee`, `${shortName(c)} duration`, "Who teaches it?", "Free demo", "All courses"]
     : HOME_CHIPS;
@@ -112,7 +117,9 @@
       card: courseCard(c),
       actions: [
         { label: "View course", href: c.href },
-        demoAction(c),
+        c.status === "soon"
+          ? { label: "Join waitlist", href: wa(`Hi Codrax Academy, please add me to the waitlist for ${c.name}.`) }
+          : demoAction(c),
         { label: "Fees & refund policy", href: "terms.html#refunds" }
       ],
       chips: courseChips(c)
@@ -132,6 +139,132 @@
     };
   }
 
+  /* ---------- course recommendation flow ---------- */
+  function detectGoal(q) {
+    if (has(q, "interview", "interviews", "coding test", "placement prep", "placement preparation", "aptitude"))
+      return "interview";
+    if (has(q, "data job", "data career", "data analyst", "data science", "data engineer", "analytics", "analyst job"))
+      return "data";
+    if (has(q, "backend", "back end", "java developer", "software developer", "software job", "developer job", "spring boot job"))
+      return "backend";
+    if (has(q, "web basics", "web development", "website", "websites", "frontend", "front end", "web developer", "web job"))
+      return "web";
+    if (has(q, "ai agents", "ai career", "machine learning", "artificial intelligence", "genai", "gen ai"))
+      return "ai";
+    if (q === "backend job") return "backend";
+    if (q === "data career") return "data";
+    if (q === "web basics") return "web";
+    if (q === "interview prep") return "interview";
+    return null;
+  }
+  function detectExperience(q) {
+    if (has(q, "complete beginner", "no coding", "never coded", "never code", "zero coding", "no programming",
+        "dont know coding", "do not know coding", "no experience", "new to coding", "non cs", "non it",
+        "no technical background", "starting from zero", "from scratch"))
+      return "beginner";
+    if (has(q, "know basics", "basic programming", "some coding", "little coding", "know c", "learned c",
+        "know python", "know java", "basics of coding", "coding basics"))
+      return "basics";
+    if (has(q, "already coding", "experienced", "working professional", "working in it", "software engineer",
+        "developer already", "years of experience", "year of experience"))
+      return "experienced";
+    if (q === "complete beginner") return "beginner";
+    if (q === "know basics") return "basics";
+    if (q === "already coding") return "experienced";
+    return null;
+  }
+  function detectBackground(q) {
+    if (has(q, "final year")) return "final-year student";
+    if (has(q, "fresher")) return "fresher";
+    if (has(q, "ece", "electronics")) return "ECE student";
+    if (has(q, "non cs", "non it", "mechanical", "civil", "commerce", "arts background")) return "non-CS learner";
+    if (has(q, "working professional", "working", "job holder", "career switch", "switch career", "gap year")) return "working professional";
+    if (has(q, "student", "college", "school")) return "student";
+    if (has(q, "beginner", "beginners")) return "beginner";
+    return null;
+  }
+  const isRecommendIntent = q =>
+    has(q, "recommend", "recommends", "recommendation", "suggest", "suggestion",
+      "which course", "best course", "right course", "course for me", "should i take",
+      "should i join", "should i learn", "what should i learn", "where to start",
+      "where do i start", "how to start", "start coding", "learn coding", "become a developer",
+      "become developer", "career guidance", "guide me", "confused", "not sure yet") ||
+    (has(q, "fresher", "student", "final year", "beginner", "career", "job") &&
+     has(q, "course", "learn", "join", "start", "best", "help", "want", "goal", "prepare", "coding", "developer", "data", "backend", "web")) ||
+    has(q, "i am a fresher", "i am fresher", "i am a student", "i am student", "final year ece");
+
+  function askGoal(prefix) {
+    state.stage = "goal";
+    return { text: (prefix ? prefix + "\n" : "") +
+        "What is your main goal? Tap one — I will recommend the right course for it:",
+      chips: GOAL_CHIPS };
+  }
+  function askExperience(goal) {
+    state.stage = "experience"; state.goal = goal;
+    return { text: "Got it. And how much coding do you know right now?",
+      chips: EXP_CHIPS };
+  }
+  function recommend(goal, experience) {
+    state.stage = null; state.goal = goal; state.experience = experience || state.experience;
+    const bg = state.background ? `As a ${state.background}, ` : "";
+    const exp = experience || state.experience;
+    if (goal === "data") {
+      const c = byId("python-data");
+      return courseAnswer(c, `${bg}for a data career my recommendation is ${c.name}: Python and Excel first, then cleaning real datasets and EDA, ending in an end-to-end data project. That is the foundation data roles ask for.\nHonest status: this course is coming soon (fee to be announced) and taught by our co-founder, Shaik Shamiulla — join the waitlist and we will share dates first. No payment is taken until dates are confirmed.`);
+    }
+    if (goal === "web") {
+      const c = byId("html-css");
+      return courseAnswer(c, `${bg}start with ${c.name} — in ${c.duration.toLowerCase()} you will build responsive web pages with semantic HTML, Flexbox and Grid. It is beginner-friendly and enquiries are open. After it, Git & GitHub and then Java Backend are the natural next steps.`);
+    }
+    if (goal === "ai") {
+      const c = byId("ai-agents");
+      return courseAnswer(c, `${bg}the matching course is ${c.name} (${c.duration.toLowerCase()}) — prompts, RAG, agents and automation, beginners welcome.\nHonest status: it is coming soon and faculty is yet to be announced, so join the waitlist; no payment is taken until a named teacher and dates are confirmed. If your goal is a first job, a programming foundation (Java or Python) usually comes first.`);
+    }
+    if (goal === "interview") {
+      if (exp === "beginner") {
+        const c = byId("java");
+        return courseAnswer(c, `${bg}for interview prep, do not start with DSA directly — it needs basic programming first. Start with ${c.name} (${c.duration.toLowerCase()}, beginners welcome, enquiries open) to build programming and backend skills, then take Data Structures & Algorithms for coding rounds. That order works far better than jumping straight into DSA.`);
+      }
+      const c = byId("dsa");
+      return courseAnswer(c, `${bg}for interview and coding-round prep, my recommendation is ${c.name} (${c.duration.toLowerCase()}, enquiries open): problem analysis, hashing, recursion, trees, heaps and graphs, with assignments after each class. It assumes basic programming — if that is shaky, Java Backend first is the safer start.`);
+    }
+    // backend / general developer job
+    const c = byId("java");
+    if (exp === "beginner")
+      return courseAnswer(c, `${bg}my recommendation is ${c.name}: Java from scratch, SQL, Spring Boot and Git & GitHub in ${c.duration.toLowerCase()}, beginners welcome, enquiries open, ending in a backend project you can explain. That is the most direct path to backend developer roles.\nIf you have zero coding confidence, a gentler first step is HTML & CSS (1 month) — but if you can practise regularly, Java Backend directly is fine. Want to try a free demo class first?`);
+    return courseAnswer(c, `${bg}my recommendation is ${c.name} (${c.duration.toLowerCase()}, enquiries open): Java, SQL, Spring Boot and Git & GitHub, ending in a backend project. ${exp === "experienced" ? "With coding experience already, you can move fast through the foundations and focus on the backend project." : "With basics already, you will build on them quickly."} Add DSA after it for interview rounds.`);
+  }
+  function handleRecommendation(q) {
+    // answers to our own clarifying chips
+    if (state.stage === "goal") {
+      if (has(q, "not sure", "confused", "no idea", "anything"))
+        return askGoal("No problem — most students start by picking a direction. Backend and data are the two most common first-job paths:");
+      const goal = detectGoal(q) || (has(q, "ai") ? "ai" : null);
+      if (goal) {
+        if ((goal === "backend" || goal === "interview") && !state.experience)
+          return askExperience(goal);
+        return recommend(goal, state.experience);
+      }
+    }
+    if (state.stage === "experience") {
+      const exp = detectExperience(q);
+      if (exp) return recommend(state.goal || "backend", exp);
+    }
+    if (!isRecommendIntent(q)) return null;
+    const goal = detectGoal(q);
+    const exp = detectExperience(q);
+    const bg = detectBackground(q);
+    if (bg) state.background = bg;
+    if (exp) state.experience = exp;
+    if (has(q, "not sure", "confused") && !goal)
+      return askGoal(bg ? `No problem — being a ${bg} and unsure is normal.` : "No problem — let us narrow it down.");
+    if (!goal)
+      return askGoal(bg ? `Happy to help${bg ? ` — as a ${bg}, the right first course depends on your goal.` : "."}` : "Happy to help you pick.");
+    if ((goal === "backend" || goal === "interview") && !state.experience && !exp)
+      return askExperience(goal);
+    return recommend(goal, exp);
+  }
+
   function answer(raw) {
     const q = norm(raw);
     const course = findCourse(q);
@@ -147,6 +280,10 @@
     if (has(q, "bye", "goodbye"))
       return { text: `Goodbye, and all the best with your learning! You can reach us anytime on WhatsApp ${PHONE}.`,
         actions: talkActions, chips: HOME_CHIPS };
+
+    // course recommendation / clarifying-chip flow
+    const rec = handleRecommendation(q);
+    if (rec) return rec;
 
     if (wantsPackage && pkg) {
       state.course = null;
@@ -170,11 +307,18 @@
         chips: ["Courses & fees", "Free demo", "Certificate", "Talk to us"] };
 
     if (has(q, "certificate", "certification", "degree", "diploma", "aicte", "ugc", "accredited", "recognised", "recognized"))
-      return { text: "You receive a Certificate of Completion from Codrax Academy when you finish the course and its capstone project. It carries your name, course, duration, completion date and a unique certificate ID.\nTo be clear: it is a skill certificate — not a degree or diploma — and we do not claim UGC/AICTE approval.",
+      return { text: "You receive a Certificate of Completion from Codrax Academy when you finish the course and its capstone project. It carries your name, course, duration, completion date and a unique certificate ID. Its value comes from the skills and capstone project behind it — employers can ask you to explain that work.\nTo be clear: it is a skill certificate — not a degree or diploma — and we do not claim UGC/AICTE approval.",
         actions: [{ label: "Certificate policy", href: "terms.html#certificate" }],
         chips: ["Courses & fees", "Free demo", "Refund policy", "Talk to us"] };
 
-    if (has(q, "placement", "job", "jobs", "guarantee", "guaranteed", "hiring", "salary"))
+    if (has(q, "how long", "how many months", "when will i get", "time to get") &&
+        has(q, "job", "placed", "placement", "hired", "work"))
+      return { text: "Honest answer: there is no fixed timeline and we do not guarantee jobs. The course itself runs about 1–2.5 months depending on the path; after that, job readiness depends on your practice, project quality and interview preparation. Students who practise daily, finish the capstone and prepare DSA/interview questions give themselves the best chance. Tell me your goal and I will suggest a path:",
+        chips: GOAL_CHIPS };
+    if (has(q, "guarantee", "guaranteed") && has(q, "job", "placement", "salary", "hiring"))
+      return { text: "No — we do not guarantee jobs, placement or salary. Anyone promising that should be questioned. What you leave with is practical skill, assignments, and a capstone project you can explain and show.",
+        chips: ["Recommend a course", "Courses & fees", "Free demo", "Certificate"] };
+    if (has(q, "placement", "job", "jobs", "hiring", "salary"))
       return { text: "Honest answer: we do not guarantee jobs or placement. What you leave with is practical skill, assignments, and a capstone project you can explain and show — that is what helps in interviews.",
         chips: ["Courses & fees", "Free demo", "Certificate", "Talk to us"] };
 
@@ -206,7 +350,12 @@
       return { text: "Every course includes assignments after each class and weekend group doubt sessions. Mentor sessions: 1 with the Java Backend batch and 3 with the Complete Developer Package (45 minutes each, booked during your programme).",
         chips: ["Complete package", "Java course", "Free demo"] };
 
-    if (has(q, "timings", "timing", "schedule", "when", "batch", "start", "starts", "language", "medium", "english", "telugu", "hindi", "days", "time"))
+    if (has(q, "language", "medium", "english", "telugu", "hindi", "spoken in"))
+      return { text: "The teaching language is confirmed for each batch before enrolment opens — we will not take payment before you know the language, dates and IST timings. Join the enquiry list or WhatsApp us and ask for the next batch's language directly.",
+        actions: [{ label: "Join enquiry list", href: "contact.html" }, ...talkActions],
+        chips: ["Batch timings", "Courses & fees", "Free demo"] };
+
+    if (has(q, "timings", "timing", "schedule", "when", "batch", "start", "starts", "days", "time"))
       return { text: "Classes are live online, 3 per week. Next batch dates are to be announced — join the enquiry list and we will share dates, IST timings and the teaching language before enrolment opens, so you can decide with full information.",
         actions: [{ label: "Join enquiry list", href: "contact.html" }, demoAction(ctx)],
         chips: ["Courses & fees", "Free demo", "Recordings", "Talk to us"] };
@@ -219,6 +368,45 @@
       return { text: `You can reach a human here:\n• Call / WhatsApp: ${PHONE}\n• Email: ${EMAIL}\nOr send the enquiry form and we will get back to you.`,
         actions: [...talkActions, { label: "Enquiry form", href: "contact.html" }],
         chips: HOME_CHIPS };
+
+    if (has(q, "study plan", "how to prepare", "preparation plan", "roadmap", "how should i study", "daily practice", "how to study"))
+      return { text: ctx
+          ? `A sensible plan for ${ctx.name}: attend the 3 live classes each week, finish the assignment after every class, use the weekend doubt session for anything stuck, and keep 1–2 hours of self-practice on other days. Build the capstone properly — explaining your own project is interview preparation by itself.`
+          : "A sensible plan: pick one direction first (backend, data, web or interview prep), attend 3 live classes a week, finish every assignment, use weekend doubt sessions, and practise 1–2 hours on other days. One course done properly beats three courses half-done. Want me to recommend a starting course?",
+        card: ctx ? courseCard(ctx) : undefined,
+        actions: ctx ? [{ label: "View course", href: ctx.href }, demoAction(ctx)] : talkActions,
+        chips: ctx ? courseChips(ctx) : GOAL_CHIPS };
+
+    if (has(q, "assignment", "assignments", "project", "projects", "capstone", "portfolio"))
+      return { text: "Every course has assignments after each class and ends in a capstone project you build yourself. That project — plus being able to explain your choices — is what you show in interviews. Project examples on the site are illustrative ideas, not past student results; we will share real student work only after our first batches complete.",
+        chips: ["Recommend a course", "Courses & fees", "Free demo", "Certificate"] };
+
+    if (has(q, "python or java", "java or python", "python vs java", "java vs python", "which language first", "first language"))
+      return { text: "Both are good first languages; it depends on your goal. For backend developer jobs, our Java Backend path (Java + SQL + Spring Boot) is the direct route and enquiries are open. For data careers, Python & Data Foundations fits better — it is coming soon, so join the waitlist. Tell me your goal and I will recommend one:",
+        chips: GOAL_CHIPS };
+
+    if (has(q, "is coding hard", "coding hard", "java hard", "difficult", "scared", "afraid", "confidence", "can i learn", "maths", "math"))
+      return { text: "Coding feels hard at the start for almost everyone — that is normal, not a sign you cannot do it. Our beginner courses start from basics, with assignments after each class and weekend doubt support, so you are never stuck alone. You do not need advanced maths for Java Backend, HTML & CSS or Python & Data Foundations. A free demo class is the easiest way to check your comfort:",
+        actions: [demoAction(ctx)],
+        chips: ["Recommend a course", "Free demo", "Courses & fees"] };
+
+    if (has(q, "eligibility", "who can join", "age limit", "degree required", "qualification", "can i join", "alongside", "part time", "career switch", "switch career", "gap year", "housewife", "homemaker"))
+      return { text: "There is no strict eligibility bar for the beginner courses — students, freshers, final-year learners, working professionals and career switchers can all join. You need a laptop/desktop, internet, and regular practice time. Classes are live online 3 times a week; recordings and weekend doubt sessions help if you are studying alongside college or a job. Tell me your background and goal, and I will recommend a course:",
+        chips: GOAL_CHIPS };
+
+    if (has(q, "after the course", "after course", "next step", "what next", "then what"))
+      return { text: ctx
+          ? `After ${ctx.name}, the usual next steps are: polish your capstone project, prepare interview questions around it, and add the next skill in your path (for example DSA after Java Backend, or Git & GitHub after HTML & CSS). We do not guarantee placement, but a project you can explain is strong interview material.`
+          : "After a course: polish your capstone, prepare interview questions around your project, and add the next skill in your path. Tell me which course you are considering and I will map the steps after it.",
+        chips: ctx ? courseChips(ctx) : GOAL_CHIPS };
+
+    if (has(q, "who are you", "your name", "are you ai", "are you a bot", "chatbot"))
+      return { text: "I am Ask Codrax, the Codrax Academy course assistant. I answer from the academy's published course, fee and policy information — chat is not saved, and for anything personal a human is one WhatsApp message away.",
+        actions: talkActions, chips: HOME_CHIPS };
+
+    if (has(q, "weather", "cricket", "movie", "song", "joke", "news", "score", "recipe", "horoscope"))
+      return { text: "That is outside what I know — I am built for Codrax Academy courses, fees, demos and policies. Happy to help with those: want a course recommendation, or the fee list?",
+        actions: talkActions, chips: HOME_CHIPS };
 
     if (has(q, "beginner", "beginners", "fresher", "no experience", "zero", "suitable", "eligibility", "who can join", "prerequisite"))
       return { text: course
@@ -266,7 +454,7 @@
 
     if (course) return courseAnswer(course);
 
-    return { text: "I didn't quite get that. I can answer questions about courses, fees, durations, faculty, demos, refunds and certificates — try one of these, or talk to us directly:",
+    return { text: "I didn't quite get that, but I can still help. Try asking in simple words — for example \"I am a fresher, recommend a course\", \"Java fee?\", \"refund policy\" or \"free demo\". Or tap a topic below, or talk to a human on WhatsApp:",
       actions: talkActions, chips: HOME_CHIPS };
   }
 
@@ -292,7 +480,7 @@
     <div class="cx-chips" role="group" aria-label="Suggested questions"></div>
     <form class="cx-chat-form">
       <label class="sr-only" for="cx-q">Ask a course question</label>
-      <input id="cx-q" placeholder="e.g. Java fee? Refund policy?" autocomplete="off" enterkeyhint="send">
+      <input id="cx-q" placeholder="e.g. I am a fresher, recommend a course" autocomplete="off" enterkeyhint="send">
       <button class="btn btn-primary btn-sm" type="submit">Ask</button>
     </form>`;
   document.body.append(btn, panel);
@@ -388,8 +576,8 @@
   }
 
   function welcome() {
-    log.replaceChildren(); state.course = null;
-    addBot({ text: "Hello! I'm Ask Codrax. Ask me about any course — fees, duration, who teaches it — or tap a topic below.",
+    log.replaceChildren(); state.course = null; state.stage = null; state.goal = null; state.experience = null; state.background = null;
+    addBot({ text: "Hello! I'm Ask Codrax. Tell me about yourself — for example \"I am a fresher, recommend a course\" — or ask about fees, duration, demos or refunds.",
       chips: HOME_CHIPS });
   }
   welcome();
