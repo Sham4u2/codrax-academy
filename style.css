@@ -253,3 +253,49 @@ details.faq[open]>p{animation:codrax-fade-up .45s ease both}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== Ask Codrax assistant v2 (chips, cards, actions, typing) ===== */
+.cx-chat-panel{height:min(620px,calc(100dvh - 108px))}
+@media (max-width:480px){.cx-chat-panel{height:min(78dvh,calc(100dvh - 96px))}}
+.cx-chat-head-btns{display:flex;gap:.4rem;flex:none}
+.cx-chat-icon{background:transparent;border:1px solid var(--border);color:var(--text);
+  border-radius:10px;width:36px;height:36px;font-size:1.05rem;line-height:1;cursor:pointer}
+.cx-chat-icon:hover{border-color:var(--violet);color:var(--accent-text)}
+.cx-row{display:flex;flex-direction:column;gap:.15rem;max-width:94%}
+.cx-row-bot{align-self:flex-start}.cx-row-me{align-self:flex-end;align-items:flex-end}
+.cx-row .cx-msg{max-width:100%}
+.cx-time{font-size:.68rem;color:var(--muted);padding:0 .35rem}
+.cx-text{margin:0;white-space:pre-wrap}
+.cx-card{margin-top:.65rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:.75rem .85rem}
+.cx-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.cx-card-head strong{font-size:.98rem;line-height:1.3}
+.cx-badge{flex:none;font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;
+  background:var(--open-bg);color:var(--open-text)}
+.cx-badge-soon{background:var(--soon-bg);color:var(--soon-text)}
+.cx-card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 0;font-size:.88rem}
+.cx-card dt{color:var(--muted);font-weight:600}
+.cx-card dd{margin:0;font-weight:600;text-align:right}
+.cx-card-note{margin:.6rem 0 0;font-size:.82rem;color:var(--muted)}
+.cx-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.cx-action{display:inline-block;padding:.45rem .85rem;border-radius:999px;font-size:.85rem;
+  font-weight:700;text-decoration:none;background:var(--violet);color:#fff;border:1.5px solid var(--violet)}
+.cx-action:not(:first-child){background:transparent;color:var(--accent-text)}
+.cx-action:hover{background:var(--violet-deep);color:#fff}
+.cx-chips{display:flex;gap:.45rem;padding:.6rem .8rem;overflow-x:auto;flex:none;
+  border-top:1px solid var(--border);scrollbar-width:none}
+.cx-chips::-webkit-scrollbar{display:none}
+.cx-chips[hidden]{display:none}
+.cx-chip{flex:none;padding:.42rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;
+  background:var(--violet-soft);color:var(--accent-text);border:1px solid var(--border);cursor:pointer}
+.cx-chip:hover{border-color:var(--violet)}
+.cx-chip:focus-visible,.cx-action:focus-visible,.cx-chat-icon:focus-visible,
+.cx-chat-btn:focus-visible,.cx-chat-form input:focus-visible{
+  outline:3px solid var(--violet);outline-offset:2px}
+.cx-typing{display:flex;gap:.32rem;align-items:center;padding:.85rem 1rem}
+.cx-typing span{width:8px;height:8px;border-radius:50%;background:var(--muted);
+  animation:cx-blink 1s ease-in-out infinite}
+.cx-typing span:nth-child(2){animation-delay:.18s}
+.cx-typing span:nth-child(3){animation-delay:.36s}
+@keyframes cx-blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.cx-typing span{animation:none;opacity:.6}}
