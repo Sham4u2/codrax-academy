@@ -49,11 +49,13 @@
   const btn = document.createElement("button");
   btn.className = "cx-chat-btn"; btn.type = "button"; btn.textContent = "Ask Codrax";
   btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "codrax-chat");
   const panel = document.createElement("section");
   panel.className = "cx-chat-panel"; panel.id = "codrax-chat"; panel.hidden = true;
   panel.setAttribute("aria-label", "Codrax Academy FAQ assistant");
-  panel.innerHTML = `<div class="cx-chat-head"><strong>Ask Codrax</strong>
+  panel.innerHTML = `<div class="cx-chat-head"><div class="cx-chat-title"><strong>Ask Codrax</strong>
     <span>Prepared FAQ answers · chat is not saved</span></div>
+    <button class="cx-chat-close" type="button" aria-label="Close Ask Codrax">✕</button></div>
     <div class="cx-chat-log" role="log" aria-live="polite"></div>
     <form class="cx-chat-form"><label class="sr-only" for="cx-q">Ask a course question</label>
     <input id="cx-q" placeholder="e.g. Java fee? Refund policy?" autocomplete="off">
@@ -62,13 +64,26 @@
   const log = panel.querySelector(".cx-chat-log");
   const add = (text, who) => {
     const p = document.createElement("p"); p.className = "cx-msg cx-" + who;
-    p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight;
+    p.textContent = text; log.append(p);
+    requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
   };
   add("Hello! Ask me about courses, fees, refunds or certificates.", "bot");
-  btn.addEventListener("click", () => {
-    panel.hidden = !panel.hidden;
-    btn.setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden) panel.querySelector("input").focus();
+  const setOpen = open => {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      log.scrollTop = log.scrollHeight;
+      panel.querySelector("input").focus({ preventScroll: true });
+    }
+  };
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  panel.querySelector(".cx-chat-close").addEventListener("click", () => {
+    setOpen(false); btn.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && !panel.hidden) {
+      setOpen(false); btn.focus({ preventScroll: true });
+    }
   });
   panel.querySelector("form").addEventListener("submit", ev => {
     ev.preventDefault();
