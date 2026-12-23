@@ -349,7 +349,7 @@
         text: pkg.description,
         card: { title: pkg.name, badge: "Enquiries open", rows: [
             ["Launch fee", money(pkg.price) + " (incl. taxes)"],
-            ["Regular total", money(pkg.regularPrice) + ` — you save ${money(pkg.savingsVsRegular)} (58% OFF)`],
+            ["Regular total", money(pkg.regularPrice) + ` — you save ${money(pkg.savingsVsRegular)} (56% OFF)`],
             ["Bought separately", money(pkg.individualOfferTotal) + ` at launch fees — package saves another ${money(pkg.savings)}`],
             ["Duration", pkg.duration],
             ["Mentor sessions", "3 included (45 minutes each)"] ],

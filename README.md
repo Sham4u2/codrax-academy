@@ -15,13 +15,13 @@ the launch offer ends.
 | --- | ---: | ---: | ---: |
 | Java Backend Development (Java + SQL + Spring Boot + Git & GitHub) | ₹16,749 | ₹25,000 | ₹8,251 (33% off) |
 | Data Structures & Algorithms | ₹7,999 | ₹11,999 | ₹4,000 (33% off) |
-| HTML & CSS | ₹2,999 | ₹5,999 | ₹3,000 (50% off) |
-| Git & GitHub | ₹1,999 | ₹3,999 | ₹2,000 (50% off) |
-| Low-Level Design (coming soon) | ₹5,499 | ₹8,999 | ₹3,500 (39% off) |
+| HTML & CSS | ₹2,999 | ₹4,499 | ₹1,500 (33% off) |
+| Git & GitHub | ₹1,999 | ₹2,999 | ₹1,000 (33% off) |
+| Low-Level Design (coming soon) | ₹5,499 | ₹8,199 | ₹2,700 (33% off) |
 | High-Level Design (coming soon) | ₹9,999 | ₹15,000 | ₹5,001 (33% off) |
-| AI & Agents (coming soon) | ₹3,999 | ₹7,999 | ₹4,000 (50% off) |
+| AI & Agents (coming soon) | ₹3,999 | ₹5,999 | ₹2,000 (33% off) |
 | Python & Data Foundations (coming soon) | To be announced | — | — |
-| Complete Developer Package | ₹21,999 | ₹51,997 | ₹29,998 (58% off) |
+| Complete Developer Package | ₹21,999 | ₹49,697 | ₹27,698 (56% off) |
 
 Package includes Java Backend + DSA + LLD + HTML & CSS (separately ₹33,246 at
 launch fees, saving a further ₹11,247; about 6–7 months).

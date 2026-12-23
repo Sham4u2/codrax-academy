@@ -528,3 +528,149 @@ html[data-theme="light"] .hero::before,html[data-theme="light"] .page-hero::befo
   width:260px;height:260px;right:-70px;top:-110px;opacity:.55}
 html[data-theme="light"] .hero::after{opacity:.6}
 .package-price .regular-price-light{color:#e9e1ff;font-weight:700}
+
+/* ===== Light theme recolour (23 Dec 2026): deep teal + warm amber =====
+   Owner feedback: violet is not suitable in light mode. Every rule below is
+   scoped to html[data-theme="light"]; dark mode keeps its violet identity.
+   The --violet* variable names are kept (they are the theme's accent slots)
+   but hold teal values in light mode, so all components recolour together. */
+html[data-theme="light"]{
+  --violet:#0f766e;--violet-deep:#134e4a;--violet-soft:#d9f2ea;
+  --bg:#f7fbf8;--surface:#ffffff;--surface-2:#e9f5f0;
+  --text:#12211d;--muted:#3f554e;--border:#b7ddd0;
+  --on-violet:#ffffff;--accent-text:#0b5f57;
+  --open-bg:#ccfbf1;--open-text:#115e59;--soon-bg:#fef3c7;--soon-text:#92400e;
+  --shadow:0 12px 32px rgba(13,84,74,.14)}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(1000px 520px at 112% -120px, rgba(20,184,166,.24), transparent 62%),
+    radial-gradient(820px 460px at -160px 30%, rgba(245,158,11,.16), transparent 62%),
+    linear-gradient(180deg,#fbfdf9 0%,#eef7f1 52%,#fbfdf9 100%);
+  background-attachment:fixed;color:#12211d}
+html[data-theme="light"] h1,html[data-theme="light"] h2,
+html[data-theme="light"] h3{color:#12211d}
+html[data-theme="light"] h1 em{color:#0b5f57}
+html[data-theme="light"] a{color:#0b5f57}
+html[data-theme="light"] .lead,html[data-theme="light"] .lead-sm,
+html[data-theme="light"] .muted,html[data-theme="light"] .meta,
+html[data-theme="light"] .small,html[data-theme="light"] .ticks li,
+html[data-theme="light"] .hero-points{color:#3f554e}
+html[data-theme="light"] .site-header{
+  background:rgba(255,255,255,.94);border-bottom:1px solid #a9d8cb;
+  box-shadow:0 8px 28px rgba(13,84,74,.12)}
+html[data-theme="light"] .brand small{color:#b45309}
+html[data-theme="light"] .brand img{box-shadow:0 0 0 2px #99d5c6;border-radius:10px}
+html[data-theme="light"] #navigation a{color:#12211d}
+html[data-theme="light"] #navigation a.active,
+html[data-theme="light"] #navigation a:hover{color:#0b5f57}
+html[data-theme="light"] #navigation a.btn{color:#ffffff}
+html[data-theme="light"] .icon-btn{background:#e9f5f0;border-color:#a9d8cb;color:#12211d}
+html[data-theme="light"] .hero,html[data-theme="light"] .page-hero{
+  background:linear-gradient(130deg,#cdeedd 0%,#f4fbf2 46%,#fdeec9 100%);
+  background-size:220% 220%;border-bottom:1px solid #a9d8cb}
+html[data-theme="light"] .hero::before,html[data-theme="light"] .page-hero::before{
+  background:radial-gradient(circle,rgba(20,184,166,.55),transparent 68%)}
+html[data-theme="light"] .hero::after{
+  background:radial-gradient(circle,rgba(245,158,11,.45),transparent 68%)}
+html[data-theme="light"] .eyebrow{
+  background:#fef3c7;border:1px solid #f2c14e;color:#92400e}
+html[data-theme="light"] .hero-points li::before,
+html[data-theme="light"] .ticks li::before{color:#0f766e}
+html[data-theme="light"] .code-card{background:#0c2b28;color:#d9f2ea;
+  box-shadow:0 18px 40px rgba(12,43,40,.35)}
+html[data-theme="light"] .code-head span{background:#f59e0b}
+html[data-theme="light"] .code-head span:nth-child(2){background:#14b8a6}
+html[data-theme="light"] .code-head span:nth-child(3){background:#fde68a}
+html[data-theme="light"] .code-out{color:#5eead4}
+html[data-theme="light"] main .section:nth-of-type(even){
+  background:linear-gradient(135deg,rgba(15,118,110,.09),rgba(245,158,11,.09));
+  border:1px solid #b7ddd0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="light"] .card{
+  background:linear-gradient(180deg,#ffffff,#fbfdf9);
+  border:1px solid #a9d8cb;box-shadow:0 16px 36px rgba(13,84,74,.14)}
+html[data-theme="light"] .card:hover{
+  border-color:#0f766e;box-shadow:0 24px 48px rgba(13,84,74,.22)}
+html[data-theme="light"] .card-body h3 a{color:#12211d}
+html[data-theme="light"] .card-body h3 a:hover{color:#0b5f57}
+html[data-theme="light"] .step{color:#b45309}
+/* violet course artwork is hue-shifted into the teal family in light mode
+   and framed with an amber rule, so it reads as part of the palette */
+html[data-theme="light"] .course-card img,html[data-theme="light"] .course-banner{
+  border-bottom:3px solid #f2c14e;filter:hue-rotate(-58deg) saturate(1.02)}
+html[data-theme="light"] .badge-open{background:#ccfbf1;color:#115e59;border:1px solid #5eead4}
+html[data-theme="light"] .badge-soon{background:#fef3c7;color:#92400e;border:1px solid #f2c14e}
+html[data-theme="light"] .price-row{border-top:1.5px solid #cdebe0}
+html[data-theme="light"] .price{color:#0b5f57}
+html[data-theme="light"] .regular-price{color:#5c6f68}
+html[data-theme="light"] .price-note{color:#3f554e}
+html[data-theme="light"] .btn-primary{
+  background:linear-gradient(135deg,#0f766e,#134e4a);color:#ffffff;
+  box-shadow:0 10px 24px rgba(15,118,110,.35)}
+html[data-theme="light"] .btn-primary:hover{background:linear-gradient(135deg,#115e59,#0c2b28)}
+html[data-theme="light"] .btn:hover{box-shadow:0 12px 26px rgba(15,118,110,.32)}
+html[data-theme="light"] .btn-ghost{
+  background:#ffffff;color:#0b5f57;border-color:#0f766e;
+  box-shadow:0 6px 18px rgba(13,84,74,.12)}
+html[data-theme="light"] .btn-ghost:hover{background:#0f766e;color:#ffffff}
+html[data-theme="light"] .note{background:#e9f5f0;border-color:#99d5c6;color:#2c463f}
+html[data-theme="light"] details.faq{background:#ffffff;border-color:#a9d8cb;
+  box-shadow:0 8px 22px rgba(13,84,74,.09)}
+html[data-theme="light"] details.faq[open]{background:#f2faf4;border-color:#0f766e}
+html[data-theme="light"] details.faq summary:hover{color:#0b5f57}
+html[data-theme="light"] input,html[data-theme="light"] select,
+html[data-theme="light"] textarea{border-color:#99d5c6;background:#ffffff;color:#12211d}
+html[data-theme="light"] input:focus,html[data-theme="light"] select:focus,
+html[data-theme="light"] textarea:focus{outline:2px solid #0f766e}
+html[data-theme="light"] .facts span{color:#b45309}
+html[data-theme="light"] .facts li{border-bottom-color:#cdebe0;color:#3f554e}
+html[data-theme="light"] .faculty-card .faculty-photo,
+html[data-theme="light"] .faculty-card .faculty-initials{border-color:#99d5c6}
+html[data-theme="light"] .faculty-card .faculty-initials{
+  background:linear-gradient(135deg,#0f766e,#134e4a);color:#ffffff}
+html[data-theme="light"] .package{
+  background:linear-gradient(140deg,#0b3b36,#0f766e 72%,#14919b);
+  box-shadow:0 28px 60px rgba(11,59,54,.35)}
+html[data-theme="light"] .cta-band{
+  background:linear-gradient(140deg,#0b3b36,#0f766e);
+  box-shadow:0 24px 52px rgba(11,59,54,.32)}
+html[data-theme="light"] .package h2,html[data-theme="light"] .cta-band h2,
+html[data-theme="light"] .package h3,html[data-theme="light"] .cta-band h3{color:#ffffff}
+html[data-theme="light"] .package .light-ticks li,
+html[data-theme="light"] .package p,html[data-theme="light"] .cta-band p{color:#e6f6f0}
+html[data-theme="light"] .light-ticks li::before{color:#fcd34d}
+html[data-theme="light"] .package .small{color:#d9f2ea}
+html[data-theme="light"] .package-price .regular-price-light{color:#d9f2ea}
+html[data-theme="light"] .package .btn-light,html[data-theme="light"] .cta-band .btn-light{
+  background:#ffffff;color:#0b3b36;border-color:#ffffff}
+html[data-theme="light"] .package .btn-light:hover,
+html[data-theme="light"] .cta-band .btn-light:hover{background:#fef3c7;color:#0b3b36}
+html[data-theme="light"] footer{
+  background:linear-gradient(180deg,#dff3ec,#cdebe0);
+  border-top:2px solid #99d5c6}
+html[data-theme="light"] .footer-grid a,html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] footer p{color:#23423b}
+html[data-theme="light"] .footer-grid a:hover{color:#0b5f57}
+html[data-theme="light"] .cx-chat-panel{
+  border:1px solid #7fc9b8;box-shadow:0 24px 60px rgba(13,84,74,.30)}
+html[data-theme="light"] .cx-chat-head{background:linear-gradient(135deg,#d9f2ea,#fef3c7)}
+html[data-theme="light"] .cx-chat-head span{color:#3f554e}
+html[data-theme="light"] .cx-chat-log{background:linear-gradient(180deg,#ffffff,#eef7f1)}
+html[data-theme="light"] .cx-bot{background:#e9f5f0;border:1px solid #cdebe0;color:#12211d}
+html[data-theme="light"] .cx-me{background:#0f766e;color:#ffffff}
+html[data-theme="light"] .cx-card{border-color:#a9d8cb;box-shadow:0 8px 20px rgba(13,84,74,.12)}
+html[data-theme="light"] .cx-chip{background:#e9f5f0;border-color:#7fc9b8;color:#0b5f57}
+html[data-theme="light"] .cx-chip:hover{background:#0f766e;color:#ffffff;border-color:#0f766e}
+html[data-theme="light"] .cx-action{background:#0f766e;border-color:#0f766e;color:#ffffff}
+html[data-theme="light"] .cx-action:not(:first-child){background:transparent;color:#0b5f57}
+html[data-theme="light"] .cx-action:hover{background:#134e4a;color:#ffffff}
+html[data-theme="light"] .cx-chat-btn{
+  background:linear-gradient(135deg,#0f766e,#134e4a);
+  box-shadow:0 14px 32px rgba(15,118,110,.45)}
+html[data-theme="light"] .cx-chat-close:hover,
+html[data-theme="light"] .cx-chat-icon:hover{border-color:#0f766e;color:#0b5f57}
+html[data-theme="light"] .cx-chip:focus-visible,html[data-theme="light"] .cx-action:focus-visible,
+html[data-theme="light"] .cx-chat-icon:focus-visible,html[data-theme="light"] .cx-chat-btn:focus-visible,
+html[data-theme="light"] .cx-chat-form input:focus-visible{outline:3px solid #b45309}
+
+@keyframes codrax-pulse-teal{0%,100%{box-shadow:0 10px 24px rgba(15,118,110,.35),0 0 0 0 rgba(15,118,110,.35)}50%{box-shadow:0 10px 24px rgba(15,118,110,.35),0 0 0 12px rgba(15,118,110,0)}}
+html[data-theme="light"] .btn-primary{animation:codrax-pulse-teal 3.2s ease-in-out infinite}
